@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo serviço</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+input,select,textarea,button{font-family:inherit}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:2120px;box-sizing:border-box;background:#F6F4EF;color:#14213D;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;height:64px;box-sizing:border-box">
+<a href="1-Inicio.html" aria-label="Voltar" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.3px">Novo serviço</h1>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px;padding:0 20px 24px;flex:1">
+
+<div style="background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:700">Dados do serviço</h2>
+<div>
+<label for="data" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Data</label>
+<input id="data" type="text" value="21/12/2026" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+
+<div>
+<label for="nome" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Nome do serviço</label>
+<input id="nome" type="text" value="Carlos Almeida" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+
+</div>
+
+<div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+<label for="contratante" style="font-size:13px;font-weight:600;color:#5B6475">Contratante</label>
+<a href="5-Contratantes.html" style="font-size:14px;font-weight:700">+ Nova empresa</a>
+</div>
+<div style="position:relative">
+<select id="contratante" style="width:100%;box-sizing:border-box;height:52px;padding:0 44px 0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px;appearance:none;-webkit-appearance:none">
+<option>Alex</option>
+<option>Clima Norte</option>
+</select>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6475" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;top:16px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+
+<div>
+<label for="tipo" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Tipo de serviço</label>
+<div style="position:relative">
+<select id="tipo" style="width:100%;box-sizing:border-box;height:52px;padding:0 44px 0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px;appearance:none;-webkit-appearance:none">
+<option>Energia solar</option>
+<option>Ar-condicionado</option>
+<option>Outro</option>
+</select>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6475" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;top:16px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:16px">
+<h2 style="margin:0 0 10px;font-size:16px;font-weight:700">Itens instalados</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between;background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:6px 8px 6px 14px;height:56px;box-sizing:border-box">
+<span style="font-size:16px;font-weight:400">Placa solar</span>
+<div style="display:flex;align-items:center;gap:4px">
+<button type="button" aria-label="Diminuir placas" style="width:44px;height:44px;border-radius:8px;border:1.5px solid #B3AD9C;background:#F6F4EF;color:#14213D;font-size:22px;font-weight:400;line-height:1">−</button>
+<span style="min-width:36px;text-align:center;font-size:18px;font-weight:400">10</span>
+<button type="button" aria-label="Aumentar placas" style="width:44px;height:44px;border-radius:8px;border:1.5px solid #14213D;background:#F5B301;color:#14213D;font-size:22px;font-weight:400;line-height:1">+</button>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:6px 8px 6px 14px;height:56px;box-sizing:border-box">
+<span style="font-size:16px;font-weight:400">Inversor</span>
+<div style="display:flex;align-items:center;gap:4px">
+<button type="button" aria-label="Diminuir inversores" style="width:44px;height:44px;border-radius:8px;border:1.5px solid #B3AD9C;background:#F6F4EF;color:#14213D;font-size:22px;font-weight:400;line-height:1">−</button>
+<span style="min-width:36px;text-align:center;font-size:18px;font-weight:400">1</span>
+<button type="button" aria-label="Aumentar inversores" style="width:44px;height:44px;border-radius:8px;border:1.5px solid #14213D;background:#F5B301;color:#14213D;font-size:22px;font-weight:400;line-height:1">+</button>
+</div>
+</div>
+<button type="button" style="height:48px;border-radius:8px;border:1.5px dashed #8E8A7C;background:transparent;color:#14213D;font-size:15px;font-weight:400">+ Adicionar outro item</button>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:16px">
+<label for="valor" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Valor cobrado</label>
+<input id="valor" type="text" inputmode="decimal" value="R$ 3.200,00" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;font-weight:400;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:700">Deslocamento</h2>
+<div>
+<label for="carro" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Carro</label>
+<div style="position:relative">
+<select id="carro" style="width:100%;box-sizing:border-box;height:52px;padding:0 44px 0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px;appearance:none;-webkit-appearance:none">
+<option>Fiat Uno · 11 km/l</option>
+</select>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6475" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;top:16px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+<div>
+<label for="km" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Km rodado</label>
+<input id="km" type="text" inputmode="decimal" value="84" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+<div>
+<label for="gasolina" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Gasolina (R$/l)</label>
+<input id="gasolina" type="text" inputmode="decimal" value="6,19" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+</div>
+<div>
+<label for="valorkm" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Valor recebido por km rodado (R$/km)</label>
+<input id="valorkm" type="text" inputmode="decimal" value="0,00" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+<div style="font-size:12px;color:#5B6475;margin-top:6px;line-height:1.4">Deixe 0 se não recebeu nada por km.</div>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:700">Gastos do serviço</h2>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+<div>
+<label for="ferramenta" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Ferramenta</label>
+<input id="ferramenta" type="text" inputmode="decimal" value="R$ 120,00" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+<div>
+<label for="extra" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Gasto extra</label>
+<input id="extra" type="text" inputmode="decimal" value="R$ 45,00" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+<div>
+<label for="gastocarro" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Gasto com carro</label>
+<input id="gastocarro" type="text" inputmode="decimal" value="R$ 0,00" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+<div>
+<label for="ajudante" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Ajudante</label>
+<input id="ajudante" type="text" inputmode="decimal" value="R$ 0,00" style="width:100%;box-sizing:border-box;height:52px;padding:0 14px;font-size:17px;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px">
+</div>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:10px 14px;min-height:64px;box-sizing:border-box">
+<div>
+<div id="pago-label" style="font-size:16px;font-weight:600">Já recebi o pagamento</div>
+<div style="font-size:13px;color:#5B6475;margin-top:2px">Deixe desligado se ficou pendente</div>
+</div>
+<button type="button" role="switch" aria-checked="false" aria-labelledby="pago-label" style="position:relative;flex-shrink:0;width:56px;height:34px;border-radius:17px;border:1.5px solid #8E8A7C;background:#E3DFD5;padding:0">
+<span style="position:absolute;left:3px;top:3px;width:25px;height:25px;border-radius:13px;background:#FFFFFF;border:1px solid #8E8A7C;box-sizing:border-box"></span>
+</button>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3DFD5;border-radius:8px;padding:16px">
+<label for="obs" style="display:block;font-size:13px;font-weight:600;color:#5B6475;margin-bottom:6px">Observação</label>
+<textarea id="obs" style="width:100%;box-sizing:border-box;height:96px;padding:12px 14px;font-size:17px;line-height:1.4;color:#14213D;background:#FFFFFF;border:1.5px solid #B3AD9C;border-radius:8px;resize:none">Voltar em janeiro para revisar o quadro de energia.</textarea>
+</div>
+
+<div style="background:#14213D;color:#FFFFFF;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;font-weight:600;color:#C9D1E3">Resultado deste serviço</div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#C9D1E3">Valor cobrado</span><span style="font-weight:600">R$ 3.200,00</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#C9D1E3">Ganho por km</span><span style="font-weight:600">R$ 0,00</span></div>
+
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#C9D1E3">Gasto com combustível</span><span style="font-weight:600">− R$ 47,27</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#C9D1E3">Outros gastos</span><span style="font-weight:600">− R$ 165,00</span></div>
+<div style="height:1px;background:#2E3D63"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;color:#C9D1E3">Lucro</span><span style="font-size:30px;font-weight:800;letter-spacing:-0.5px">R$ 2.987,73</span></div>
+
+</div>
+
+<a href="1-Inicio.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:56px;border-radius:8px;background:#F5B301;color:#14213D;font-size:17px;font-weight:700">Salvar serviço</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
