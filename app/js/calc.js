@@ -1,3 +1,6 @@
+// Os quatro gastos de um serviço: [chave no banco, nome na tela].
+export const GASTOS = [['ferramenta', 'Ferramenta'], ['extra', 'Extra'], ['carro', 'Gasto com carro'], ['ajudante', 'Ajudante']];
+
 // Tudo que é conta fica aqui. Nada disso é gravado: é calculado sempre que precisa.
 export function calcular(servico, veiculo) {
   const km = servico.km || 0;
@@ -5,7 +8,7 @@ export function calcular(servico, veiculo) {
   const combustivel = consumo ? Math.round((km / consumo) * (servico.precoGasolina || 0)) : 0;
   const ganhoKm = Math.round((servico.valorPorKm || 0) * km);
   const g = servico.gastos || {};
-  const outros = (g.ferramenta || 0) + (g.extra || 0) + (g.ajudante || 0) + (g.carro || 0);
+  const outros = GASTOS.reduce((total, [chave]) => total + (g[chave] || 0), 0);
   const lucro = (servico.valorCobrado || 0) + ganhoKm - combustivel - outros;
   return {combustivel, ganhoKm, outros, lucro};
 }

@@ -1,0 +1,465 @@
+/* Componentes: botões, cards, listas, resultado e avisos */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero {
+  background: var(--tinta);
+  color: #fff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #C9D1E3;
+}
+
+.hero strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.receber {
+  background: var(--pend-bg);
+  color: var(--pend);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.receber small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receber strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.dica {
+  font-size: 12px;
+  color: var(--mudo);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--tinta);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn.ambar {
+  background: var(--ambar);
+  border-color: var(--ambar);
+}
+
+.btn.tinta {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.btn.perigo {
+  color: var(--perigo);
+  border-color: var(--perigo);
+}
+
+.btn.pequeno {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 0 14px;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.linha b {
+  font-weight: 600;
+}
+
+.mudo {
+  color: var(--mudo);
+}
+
+.selo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.selo.pend {
+  background: var(--pend-bg);
+  color: var(--pend);
+}
+
+.selo.pago {
+  background: var(--pago-bg);
+  color: var(--pago);
+}
+
+.item-lista {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px 14px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-lista .corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-lista .titulo {
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-lista .sub {
+  font-size: 13px;
+  color: var(--mudo);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-lista .valor {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+  font-weight: 700;
+}
+
+.dia {
+  width: 40px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.dia b {
+  display: block;
+  font-size: 20px;
+}
+
+.dia span {
+  font-size: 12px;
+  color: var(--mudo);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--campo);
+  background: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed=true] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+}
+
+.mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  height: 52px;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.mes button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--fundo);
+  border-radius: 8px;
+  padding: 8px 8px 8px 12px;
+}
+
+.passo span.nome {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.passo button {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid var(--campo);
+  background: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.passo button.mais {
+  background: var(--ambar);
+  border-color: var(--ambar);
+}
+
+.passo output {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.resultado {
+  background: var(--tinta);
+  color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resultado .linha span:first-child {
+  color: #C9D1E3;
+}
+
+.resultado .total {
+  font-size: 26px;
+  font-weight: 800;
+  border-top: 1px solid #2E3D63;
+  padding-top: 10px;
+  margin-top: 4px;
+  align-items: center;
+}
+
+.liga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0;
+  color: var(--tinta);
+}
+
+.liga input {
+  width: 52px;
+  min-height: 32px;
+  height: 32px;
+  accent-color: var(--tinta);
+}
+
+.vazio {
+  text-align: center;
+  color: var(--mudo);
+  padding: 24px 8px;
+  line-height: 1.5;
+}
+
+.aviso-backup {
+  background: var(--pend-bg);
+  color: var(--pend);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--tinta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+a.hero {
+  color: #fff;
+}
+
+.hero .ver {
+  font-size: 13px;
+  font-weight: 600;
+  color: #C9D1E3;
+  white-space: nowrap;
+}
+
+.btn.pequeno.largo {
+  flex: 1;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+/* Pequenos ajustes reaproveitados em várias telas */
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#itens,
+#res {
+  gap: 8px;
+}
+
+.espaco-acima {
+  margin-top: 8px;
+}
+
+.titulo-menor {
+  font-size: 22px;
+  margin-left: 8px;
+}
+
+.texto-pequeno {
+  font-size: 14px;
+}
+
+.bloco {
+  display: block;
+}
+
+.valor-grande {
+  font-size: 22px;
+}
+
+.soma {
+  border-top: 1px solid var(--borda);
+  padding-top: 10px;
+}
+
+.lucro {
+  font-size: 24px;
+  color: var(--pago);
+}
+
+.card-compacto {
+  gap: 6px;
+}
+
+.linha .nome-grande {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.linha .forte {
+  font-weight: 600;
+}
+
+.liga b {
+  font-size: 16px;
+}
+
+.card > .selo {
+  align-self: flex-start;
+}
+
+.grade-botao {
+  grid-template-columns: 1fr auto;
+}
+
+.resultado h2 {
+  color: #fff;
+}
+
+.resultado .linha.total span {
+  color: #fff;
+}
+
+.hero-coluna {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.hero .numero-grande {
+  font-size: 32px;
+}
+
+.numero-medio {
+  font-size: 18px;
+}
+
+.divisor {
+  height: 1px;
+  background: #2E3D63;
+}

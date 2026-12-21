@@ -31,6 +31,28 @@ Protótipo navegável em [`telas/`](telas) (abra o `1-Inicio.html` no navegador)
 8. Relatório do ano: lucro anual, média mensal, gastos com ferramenta e carro
 9. Relatório do mês
 
+## Estrutura do código
+
+```
+app/
+├── index.html
+├── sw.js, manifest.webmanifest   (offline e instalação)
+├── css/
+│   ├── base.css          cores, tipografia, layout geral
+│   ├── componentes.css   cartões, botões, campos, listas
+│   ├── navegacao.css     barra de abas e cabeçalhos
+│   └── relatorio.css     gráfico e barras dos relatórios
+└── js/
+    ├── main.js           rotas (#/...) e inicialização
+    ├── db.js             banco (Dexie), configurações, backup
+    ├── calc.js           contas: lucro, combustível, totais
+    ├── fmt.js            dinheiro, datas, textos
+    ├── ui.js             peças de tela reaproveitadas
+    └── telas/            uma tela por arquivo
+        inicio, servicos, formulario, detalhe,
+        contratantes, ajustes, relatorio
+```
+
 ## Modelo de dados
 
 Três coleções: **contratantes**, **veículos** e **serviços**. Itens instalados e gastos ficam dentro de cada serviço. O serviço referencia contratante e veículo por id. Lucro, combustível e totais nunca são gravados: são calculados.

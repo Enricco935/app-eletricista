@@ -31,6 +31,12 @@ export async function veiculosPorId() {
   return new Map((await db.veiculos.toArray()).map(v => [v.id, v]));
 }
 
+// Quantos dias faz do último backup. null = nunca fez.
+export async function diasDesdeBackup() {
+  const ultimo = await lerConfig('ultimoBackup', null);
+  return ultimo ? Math.floor((Date.now() - new Date(ultimo)) / 864e5) : null;
+}
+
 export async function exportarTudo() {
   return {
     app: 'meus-servicos', versao: 1, geradoEm: new Date().toISOString(),

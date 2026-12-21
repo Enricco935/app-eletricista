@@ -1,0 +1,98 @@
+/* Base: cores, tipografia e campos de formulário */
+
+:root {
+  --fundo: #F6F4EF;
+  --tinta: #14213D;
+  --ambar: #F5B301;
+  --mudo: #5B6475;
+  --borda: #E3DFD5;
+  --campo: #B3AD9C;
+  --pend-bg: #FDF0D5;
+  --pend: #7A4A00;
+  --pago-bg: #E3F2EA;
+  --pago: #14573A;
+  --perigo: #A32020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 20px calc(96px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  outline: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,input,select,textarea {
+  font: inherit;
+  color: inherit;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mudo);
+  margin-bottom: 6px;
+}
+
+input,select,textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1.5px solid var(--campo);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
