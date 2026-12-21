@@ -2,7 +2,7 @@
 
 Controle financeiro simples, feito para o celular, para um eletricista autônomo que presta serviço terceirizado (energia solar e ar-condicionado). Substitui uma planilha que ele preenchia todo dia.
 
-> **Status:** primeira versão funcionando em [`app/`](app): cadastrar serviço, listar, ver detalhe, contratantes, ajustes e backup. Relatórios e edição de serviço ainda não.
+> **Status:** primeira versão funcionando em [`app/`](app): cadastrar, editar e listar serviços, contratantes, relatórios (ano e mês), ajustes e backup com lembrete.
 
 ## O problema
 
@@ -63,6 +63,9 @@ e abra `http://localhost:8000`. (Precisa de servidor porque usa módulos JavaScr
 - [x] Esqueleto do PWA e banco local (Dexie)
 - [x] Novo serviço, lista, detalhe, contratantes, ajustes
 - [x] Backup (exportar/importar)
-- [ ] Relatórios (ano e mês)
-- [ ] Editar serviço
-- [ ] Publicar no GitHub Pages
+- [x] Relatórios (ano e mês)
+- [x] Editar serviço, editar e excluir contratantes
+- [x] Lembrete de backup
+- [x] Publicado no GitHub Pages
+- [ ] Importar a planilha antiga (CSV)
+- [ ] Busca de serviços

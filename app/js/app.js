@@ -1,5 +1,6 @@
 import {db, iniciar, lerConfig, gravarConfig, veiculosPorId, exportarTudo, importarTudo} from './db.js';
 import {calcular, resumoDoMes, valorTotal} from './calc.js';
+import {relatorioAno, relatorioMes} from './relatorio.js';
 import {esc, brl, lerDinheiro, lerNumero, centavosParaCampo, nomeMes, hoje, mesDe, dataBR, mudarMes} from './fmt.js';
 
 const tela = document.getElementById('tela');
@@ -36,15 +37,19 @@ function linhaServico(s, contrs, veics) {
 /* ---------- Início ---------- */
 async function inicio() {
   const mes = hoje().slice(0, 7);
-  const [doMes, pendentes, veics, contrs] = await Promise.all([
+  const [doMes, pendentes, veics, contrs, ultimo, total] = await Promise.all([
     db.servicos.where('data').startsWith(mes).toArray(),
     db.servicos.where('pago').equals(0).reverse().sortBy('data'),
-    veiculosPorId(), nomesContratantes()
+    veiculosPorId(), nomesContratantes(), lerConfig('ultimoBackup', null), db.servicos.count()
   ]);
+  const dias = ultimo ? Math.floor((Date.now() - new Date(ultimo)) / 864e5) : null;
+  const lembrete = total > 0 && (dias === null || dias >= 30)
+    ? `<a class="aviso-backup" href="#/ajustes"><b>${dias === null ? 'Você ainda não fez backup.' : 'Faz ' + dias + ' dias sem backup.'}</b> Toque aqui para salvar agora. Se perder o celular, perde tudo.</a>` : '';
   const {lucro} = resumoDoMes(doMes, veics);
   const aReceber = pendentes.reduce((t, s) => t + valorTotal(s), 0);
   tela.innerHTML = `
-    <div class="hero"><div><small>Lucro de ${esc(nomeMes(mes).split(' ')[0])}</small><strong>${brl(lucro)}</strong></div></div>
+    ${lembrete}
+    <a class="hero" href="#/relatorio"><div><small>Lucro de ${esc(nomeMes(mes).split(' ')[0])}</small><strong>${brl(lucro)}</strong></div><span class="ver">Relatório ›</span></a>
     <div class="receber"><small>A receber</small><strong>${brl(aReceber)}</strong></div>
     <h2 style="margin-top:8px">Pendentes de pagamento</h2>
     ${pendentes.length ? pendentes.map(s => linhaServico(s, contrs, veics)).join('') : '<p class="vazio">Nada pendente. Tudo pago!</p>'}
@@ -52,7 +57,8 @@ async function inicio() {
 }
 
 /* ---------- Lista de serviços ---------- */
-async function servicos() {
+async function servicos(arg) {
+  if (/^\d{4}-\d{2}$/.test(arg || '')) mesLista = arg;
   const [lista, veics, contrs] = await Promise.all([
     db.servicos.where('data').startsWith(mesLista).reverse().sortBy('data'), veiculosPorId(), nomesContratantes()
   ]);
@@ -72,15 +78,18 @@ async function servicos() {
 }
 
 /* ---------- Novo serviço ---------- */
-async function novo() {
-  const [contrs, veiculo, gasolina, catalogo] = await Promise.all([
+async function novo(id) {
+  const edit = id ? await db.servicos.get(+id) : null;
+  if (id && !edit) { location.hash = '#/servicos'; return; }
+  const [contrs, veiculoAtivo, gasolina, catalogo] = await Promise.all([
     db.contratantes.orderBy('nome').toArray(),
     lerConfig('veiculoAtivo').then(id => db.veiculos.get(id)),
     lerConfig('precoGasolina', 600), lerConfig('itens', [])
   ]);
-  let itens = [];
+  const veiculo = (edit && await db.veiculos.get(edit.veiculoId)) || veiculoAtivo;
+  let itens = edit ? structuredClone(edit.itens || []) : [];
   tela.innerHTML = `
-    <div class="topo voltar"><a class="btn pequeno" href="#/inicio" aria-label="Voltar">‹</a><h1 style="font-size:22px;margin-left:8px">Novo serviço</h1></div>
+    <div class="topo voltar"><a class="btn pequeno" href="${edit ? '#/servico/' + edit.id : '#/inicio'}" aria-label="Voltar">‹</a><h1 style="font-size:22px;margin-left:8px">${edit ? 'Editar serviço' : 'Novo serviço'}</h1></div>
     <form id="f" class="grade" style="grid-template-columns:1fr" novalidate>
     <section class="card">
       <h2>Dados do serviço</h2>
@@ -108,7 +117,7 @@ async function novo() {
     <section class="card"><label class="liga" for="pago" style="margin:0;color:inherit"><span><b style="font-size:16px">Já recebi o pagamento</b><span class="dica" style="display:block">Desligado = fica pendente.</span></span><input id="pago" type="checkbox"></label>
       <div><label for="obs">Observação</label><textarea id="obs"></textarea></div></section>
     <section class="resultado" aria-live="polite"><h2 style="color:#fff">Resultado deste serviço</h2><div id="res"></div></section>
-    <button class="btn ambar" type="submit">Salvar serviço</button>
+    <button class="btn ambar" type="submit">${edit ? 'Salvar alterações' : 'Salvar serviço'}</button>
     </form>`;
   const campo = id => $('#' + id);
   const montar = () => ({
@@ -157,14 +166,25 @@ async function novo() {
       if (!n) { avisar('Escreva o nome da empresa.'); campo('contrNova').focus(); return; }
       contratanteId = await db.contratantes.add({nome: n, telefone: ''});
     } else contratanteId = contratanteId ? +contratanteId : null;
-    await db.servicos.add({
-      data: campo('data').value, nomeServico: nome, contratanteId, veiculoId: veiculo.id, tipo: campo('tipo').value,
-      itens, ...montar(), pago: campo('pago').checked ? 1 : 0, obs: campo('obs').value.trim(), criadoEm: Date.now()
-    });
-    mesLista = mesDe(campo('data').value);
+    const dados = {
+      data: campo('data').value, nomeServico: nome, contratanteId, tipo: campo('tipo').value,
+      itens, ...montar(), pago: campo('pago').checked ? 1 : 0, obs: campo('obs').value.trim()
+    };
+    mesLista = mesDe(dados.data);
+    if (edit) { await db.servicos.update(edit.id, dados); avisar('Alterações salvas.'); location.hash = '#/servico/' + edit.id; return; }
+    await db.servicos.add({...dados, veiculoId: veiculo.id, criadoEm: Date.now()});
     avisar('Serviço salvo.');
     location.hash = '#/servicos';
   };
+  if (edit) {
+    const g = edit.gastos || {}, num = n => n ? String(n).replace('.', ',') : '';
+    campo('data').value = edit.data; campo('nome').value = edit.nomeServico; campo('contr').value = edit.contratanteId ?? '';
+    campo('tipo').value = edit.tipo; campo('cobrado').value = centavosParaCampo(edit.valorCobrado); campo('km').value = num(edit.km);
+    campo('gas').value = centavosParaCampo(edit.precoGasolina); campo('vkm').value = centavosParaCampo(edit.valorPorKm);
+    campo('g_ferramenta').value = centavosParaCampo(g.ferramenta); campo('g_extra').value = centavosParaCampo(g.extra);
+    campo('g_carro').value = centavosParaCampo(g.carro); campo('g_ajudante').value = centavosParaCampo(g.ajudante);
+    campo('pago').checked = !!edit.pago; campo('obs').value = edit.obs || '';
+  }
   desenharItens(); atualizar();
 }
 
@@ -191,6 +211,7 @@ async function detalhe(id) {
       <div class="linha"><span class="mudo">Gasto com carro</span><b>${brl(-(g.carro || 0))}</b></div>
       <div class="linha" style="border-top:1px solid var(--borda);padding-top:10px"><span>Lucro</span><strong style="font-size:24px;color:var(--pago)">${brl(r.lucro)}</strong></div></section>
     ${s.obs ? `<section class="card"><h2>Observação</h2><div>${esc(s.obs)}</div></section>` : ''}
+    <a class="btn" href="#/editar/${s.id}">Editar serviço</a>
     <button id="excluir" class="btn perigo">Excluir serviço</button>`;
   $('#pagar').onclick = async () => { await db.servicos.update(s.id, {pago: s.pago ? 0 : 1}); detalhe(id); };
   $('#excluir').onclick = async () => {
@@ -208,7 +229,8 @@ async function contratantes() {
     const total = meus.reduce((t, s) => t + valorTotal(s), 0);
     return `<div class="card" style="gap:6px"><div class="linha"><b style="font-size:17px;font-weight:700">${esc(c.nome)}</b>
       <span class="selo ${deve ? 'pend' : 'pago'}">${deve ? 'Deve ' + brl(deve) : 'Em dia'}</span></div>
-      <div class="linha mudo"><span>${esc(c.telefone || '')}</span><span>${meus.length} serviço${meus.length === 1 ? '' : 's'} · ${brl(total)}</span></div></div>`;
+      <div class="linha mudo"><span>${esc(c.telefone || '')}</span><span>${meus.length} serviço${meus.length === 1 ? '' : 's'} · ${brl(total)}</span></div>
+      <div class="acoes"><button class="btn pequeno largo" data-ed="${c.id}">Editar</button><button class="btn pequeno largo perigo" data-ex="${c.id}">Excluir</button></div></div>`;
   }).join('');
   tela.innerHTML = `
     <div class="topo"><h1>Contratantes</h1></div>
@@ -217,6 +239,19 @@ async function contratantes() {
       <div><label for="ct">Telefone (opcional)</label><input id="ct" inputmode="tel"></div>
       <button class="btn ambar" type="submit">Adicionar</button></form>
     ${cards || '<p class="vazio">Nenhuma empresa ainda.</p>'}`;
+  $$('[data-ed]').forEach(b => b.onclick = async () => {
+    const c = lista.find(x => x.id === +b.dataset.ed);
+    const nome = prompt('Nome da empresa:', c.nome); if (nome === null) return;
+    if (!nome.trim()) { avisar('O nome não pode ficar vazio.'); return; }
+    const tel = prompt('Telefone (pode deixar vazio):', c.telefone || ''); if (tel === null) return;
+    await db.contratantes.update(c.id, {nome: nome.trim(), telefone: tel.trim()}); contratantes();
+  });
+  $$('[data-ex]').forEach(b => b.onclick = async () => {
+    const c = lista.find(x => x.id === +b.dataset.ex);
+    if (todos.some(s => s.contratanteId === c.id)) { avisar('Essa empresa tem serviços. Não dá para excluir.'); return; }
+    if (!confirm('Excluir ' + c.nome + '?')) return;
+    await db.contratantes.delete(c.id); contratantes();
+  });
   $('#nova').onsubmit = async e => {
     e.preventDefault();
     const nome = $('#cn').value.trim();
@@ -300,12 +335,12 @@ async function ajustes() {
 }
 
 /* ---------- Rotas ---------- */
-const rotas = {inicio, servicos, novo, servico: detalhe, contratantes, ajustes};
+const rotas = {inicio, servicos, novo, editar: novo, servico: detalhe, contratantes, ajustes, relatorio: relatorioAno, 'relatorio-mes': relatorioMes};
 async function rotear() {
   const [, nome = 'inicio', arg] = (location.hash || '#/inicio').split('/');
   const rota = rotas[nome] ? nome : 'inicio';
-  document.body.classList.toggle('sem-abas', rota === 'novo' || rota === 'servico');
-  const aba = rota === 'servico' ? 'servicos' : rota === 'novo' ? 'inicio' : rota;
+  document.body.classList.toggle('sem-abas', ['novo', 'editar', 'servico'].includes(rota));
+  const aba = rota === 'servico' || rota === 'editar' ? 'servicos' : rota === 'novo' || rota.startsWith('relatorio') ? 'inicio' : rota;
   document.querySelectorAll('#abas a').forEach(a => a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, 0);
   await rotas[rota](arg);

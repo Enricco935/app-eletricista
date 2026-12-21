@@ -1,8 +1,8 @@
 // Guarda os arquivos do app para funcionar sem internet.
-const VERSAO = 'v1';
+const VERSAO = 'v2';
 const ARQUIVOS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
-  './js/app.js', './js/db.js', './js/calc.js', './js/fmt.js',
+  './js/app.js', './js/db.js', './js/calc.js', './js/fmt.js', './js/relatorio.js',
   './vendor/dexie.mjs', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'
 ];
 self.addEventListener('install', e => {
@@ -13,5 +13,10 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  // Responde com o que está guardado (rápido, funciona offline) e atualiza o guardado em segundo plano.
+  e.respondWith(caches.open(VERSAO).then(async c => {
+    const guardado = await c.match(e.request);
+    const rede = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => guardado);
+    return guardado || rede;
+  }));
 });
