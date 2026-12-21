@@ -1,5 +1,5 @@
 // Guarda os arquivos do app para funcionar sem internet.
-const VERSAO = 'v2';
+const VERSAO = 'v3';
 const ARQUIVOS = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './js/app.js', './js/db.js', './js/calc.js', './js/fmt.js', './js/relatorio.js',

@@ -340,7 +340,7 @@ async function rotear() {
   const [, nome = 'inicio', arg] = (location.hash || '#/inicio').split('/');
   const rota = rotas[nome] ? nome : 'inicio';
   document.body.classList.toggle('sem-abas', ['novo', 'editar', 'servico'].includes(rota));
-  const aba = rota === 'servico' || rota === 'editar' ? 'servicos' : rota === 'novo' || rota.startsWith('relatorio') ? 'inicio' : rota;
+  const aba = rota === 'servico' || rota === 'editar' ? 'servicos' : rota === 'novo' ? 'inicio' : rota.startsWith('relatorio') ? 'relatorio' : rota;
   document.querySelectorAll('#abas a').forEach(a => a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, 0);
   await rotas[rota](arg);
