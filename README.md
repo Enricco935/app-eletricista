@@ -2,7 +2,7 @@
 
 Controle financeiro simples, feito para o celular, para um eletricista autônomo que presta serviço terceirizado (energia solar e ar-condicionado). Substitui uma planilha que ele preenchia todo dia.
 
-> **Status:** em design. As telas e o modelo de dados estão prontos; a programação do app ainda não começou.
+> **Status:** primeira versão funcionando em [`app/`](app): cadastrar serviço, listar, ver detalhe, contratantes, ajustes e backup. Relatórios e edição de serviço ainda não.
 
 ## O problema
 
@@ -48,10 +48,21 @@ Exemplo de um serviço real:
 - **Contratante separado do nome do serviço:** ele trabalha para empresas, mas chama cada serviço pelo nome da casa do cliente.
 - **Valores históricos copiados no serviço** (como o preço da gasolina do dia), para que mudanças futuras não alterem o passado.
 
+## Rodar o app
+
+O app é só arquivos estáticos, sem build. Na pasta `app/`:
+
+```
+python3 -m http.server 8000
+```
+
+e abra `http://localhost:8000`. (Precisa de servidor porque usa módulos JavaScript e service worker.) Os dados ficam no IndexedDB do navegador.
+
 ## Próximos passos
 
-- [ ] Esqueleto do PWA e banco local
-- [ ] Tela de Novo serviço funcionando de ponta a ponta
-- [ ] Contratantes, Ajustes e relatórios
-- [ ] Backup (exportar/importar)
+- [x] Esqueleto do PWA e banco local (Dexie)
+- [x] Novo serviço, lista, detalhe, contratantes, ajustes
+- [x] Backup (exportar/importar)
+- [ ] Relatórios (ano e mês)
+- [ ] Editar serviço
 - [ ] Publicar no GitHub Pages
