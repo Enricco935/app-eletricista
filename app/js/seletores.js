@@ -73,11 +73,11 @@ export function folhaTipoServico({atual, aoEscolher}) {
 }
 
 // Cadastro rápido de item do catálogo. Devolve o item criado.
-export function folhaNovoItem(aoCriar) {
+export function folhaNovoItem(aoCriar, tipoInicial = 'solar') {
   abrirFolha({
     titulo: 'Novo item',
     corpo: `${campo({id: 'fi-nome', rotulo: 'Nome do item', placeholder: 'Ex.: Placa solar 550W'})}
-      ${campoEscolha({id: 'fi-tipo', rotulo: 'Tipo', opcoes: Object.entries(GRUPOS_DE_ITENS), valor: 'solar'})}
+      ${campoEscolha({id: 'fi-tipo', rotulo: 'Tipo', opcoes: Object.entries(GRUPOS_DE_ITENS), valor: tipoInicial})}
       ${botao({texto: 'Salvar item', tipo: 'ambar', id: 'fi-salvar'})}`,
     ligar(raiz, fechar) {
       raiz.querySelector('#fi-salvar').onclick = async () => {
@@ -93,20 +93,19 @@ export function folhaNovoItem(aoCriar) {
   });
 }
 
-// Lista os itens do catálogo por tipo. aoEscolher recebe o nome do item.
-export async function folhaAdicionarItem({aoEscolher}) {
-  const catalogo = await db.itens.toArray();
-  const grupos = Object.entries(GRUPOS_DE_ITENS).map(([tipo, nome]) => {
-    const doTipo = catalogo.filter(i => i.tipo === tipo);
-    return doTipo.length ? `<div class="subtitulo-grupo">${nome}</div><div class="pilulas">${doTipo.map(i =>
-      `<button type="button" class="pilula-item" data-nome="${esc(i.nome)}">${esc(i.nome)}</button>`).join('')}</div>` : '';
-  }).join('');
+// Lista os itens do catálogo que são do tipo de serviço escolhido. aoEscolher recebe o nome do item.
+export async function folhaAdicionarItem({tipo, aoEscolher}) {
+  const doTipo = await db.itens.where('tipo').equals(tipo).toArray();
+  const lista = doTipo.length
+    ? `<div class="pilulas">${doTipo.map(i => `<button type="button" class="pilula-item" data-nome="${esc(i.nome)}">${esc(i.nome)}</button>`).join('')}</div>`
+    : '<div class="dica">Nenhum item deste tipo ainda.</div>';
   abrirFolha({
     titulo: 'Adicionar item',
-    corpo: grupos + `<button type="button" class="btn-tracejado" data-novo>${icone('plus', 18, 2.4)}Criar item novo</button>`,
+    corpo: `<div class="subtitulo-grupo">${GRUPOS_DE_ITENS[tipo]}</div>${lista}
+      <button type="button" class="btn-tracejado" data-novo>${icone('plus', 18, 2.4)}Criar item novo</button>`,
     ligar(raiz, fechar) {
       raiz.querySelectorAll('[data-nome]').forEach(b => b.onclick = () => { fechar(); aoEscolher(b.dataset.nome); });
-      raiz.querySelector('[data-novo]').onclick = () => { fechar(); folhaNovoItem(item => aoEscolher(item.nome)); };
+      raiz.querySelector('[data-novo]').onclick = () => { fechar(); folhaNovoItem(item => aoEscolher(item.nome), tipo); };
     }
   });
 }

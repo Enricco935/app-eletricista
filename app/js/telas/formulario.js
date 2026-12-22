@@ -65,8 +65,9 @@ function ligarResultado() {
   atualizar();
 }
 
-// Lista de itens com botões + e −. Devolve funções para adicionar um item e para ler a lista.
-function ligarItens(itensIniciais) {
+// Lista de itens com botões + e −. tipoAtual() diz o tipo de serviço escolhido, para o catálogo mostrar só os itens dele.
+// Devolve a função que lê a lista.
+function ligarItens(itensIniciais, tipoAtual) {
   let itens = itensIniciais;
   const desenhar = () => {
     $('#itens').innerHTML = itens.length ? itens.map((item, i) => `
@@ -86,7 +87,7 @@ function ligarItens(itensIniciais) {
     if (existente) existente.qtd++; else itens.push({nome, qtd: 1});
     desenhar();
   };
-  $('#add-item').onclick = () => folhaAdicionarItem({aoEscolher: adicionar});
+  $('#add-item').onclick = () => folhaAdicionarItem({tipo: tipoAtual(), aoEscolher: adicionar});
   desenhar();
   return () => itens;
 }
@@ -153,7 +154,7 @@ export async function formulario(id) {
     </form>`;
 
   ligarEscolhas(escolha);
-  const obterItens = ligarItens(structuredClone(servico.itens || []));
+  const obterItens = ligarItens(structuredClone(servico.itens || []), () => escolha.tipo);
   ligarResultado();
   ligarSalvar({edit, escolha, obterItens});
 }
