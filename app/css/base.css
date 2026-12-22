@@ -1,17 +1,25 @@
-/* Base: cores, tipografia e campos de formulário */
+/* Base: cores, tipografia e esqueleto da página */
 
 :root {
-  --fundo: #F6F4EF;
+  --fundo: #F3F4F8;
   --tinta: #14213D;
+  --tinta-clara: #243F7A;
   --ambar: #F5B301;
-  --mudo: #5B6475;
-  --borda: #E3DFD5;
-  --campo: #B3AD9C;
+  --ambar-claro: #FFF8E1;
+  --mudo: #6B7488;
+  --apagado: #98A0B2;
+  --linha: #EEF0F5;
+  --controle: #D5DAE6;
+  --link: #3A5BA9;
   --pend-bg: #FDF0D5;
   --pend: #7A4A00;
   --pago-bg: #E3F2EA;
   --pago: #14573A;
-  --perigo: #A32020;
+  --neutro-bg: #E7EAF3;
+  --perigo: #B3261E;
+  --perigo-bg: #FDECEA;
+  --sombra: 0 1px 2px rgba(20, 33, 61, .04), 0 8px 24px rgba(20, 33, 61, .06);
+  --sombra-forte: 0 12px 28px rgba(20, 33, 61, .22);
 }
 
 * {
@@ -22,7 +30,7 @@ html, body {
   margin: 0;
   background: var(--fundo);
   color: var(--tinta);
-  font-family: Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -33,24 +41,28 @@ body {
 main {
   max-width: 520px;
   margin: 0 auto;
-  padding: 16px 20px calc(96px + env(safe-area-inset-bottom));
+  padding: 28px 20px calc(104px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   outline: none;
+}
+
+body.sem-abas main {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
 }
 
 h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: -.3px;
+  letter-spacing: -.5px;
 }
 
 h2 {
   margin: 0;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 a {
@@ -58,41 +70,35 @@ a {
   text-decoration: none;
 }
 
-button,input,select,textarea {
+button, input, select, textarea {
   font: inherit;
   color: inherit;
 }
 
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
+button {
+  cursor: pointer;
+}
+
+.mudo {
   color: var(--mudo);
-  margin-bottom: 6px;
 }
 
-input,select,textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
-  background: #fff;
-  border: 1.5px solid var(--campo);
-  border-radius: 8px;
-  font-size: 16px;
+.vazio {
+  text-align: center;
+  color: var(--mudo);
+  line-height: 1.5;
+  padding: 24px 12px;
+  margin: 0;
 }
 
-textarea {
-  min-height: 84px;
-  resize: vertical;
-}
-
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible {
+:focus-visible {
   outline: 3px solid var(--ambar);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

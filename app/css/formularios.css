@@ -1,0 +1,272 @@
+/* Formulários: campos preenchidos, botões de escolha, contador de itens e chave liga/desliga */
+
+.campo label, .campo .rotulo {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mudo);
+  margin: 0 0 6px 4px;
+}
+
+.campo .com-acao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding-right: 4px;
+}
+
+.campo .com-acao .rotulo {
+  margin: 0 0 0 4px;
+}
+
+.link-pequeno {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--link);
+}
+
+input, select, textarea {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  font-size: 17px;
+  color: var(--tinta);
+  background: var(--fundo);
+  border: 0;
+  border-radius: 16px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9AA2B4;
+}
+
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: left;
+  min-width: 0;
+}
+
+textarea {
+  height: 96px;
+  padding: 14px 16px;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+}
+
+/* Lista de escolha que abre uma folha por baixo (contratante, tipo) */
+.campo-link, .campo-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fundo);
+  font-size: 17px;
+  text-align: left;
+}
+
+.campo-link .icone, .campo-select .icone {
+  color: var(--mudo);
+  flex-shrink: 0;
+}
+
+.campo-select {
+  position: relative;
+  padding: 0;
+}
+
+.campo-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 48px;
+}
+
+.campo-select .icone {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+}
+
+.grade {
+  display: flex;
+  gap: 12px;
+}
+
+.grade > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Contador de itens instalados */
+.passo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 60px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 20px;
+  background: var(--fundo);
+}
+
+.passo .nome {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.passo .contador {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.passo button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: var(--sombra);
+}
+
+.passo button.mais {
+  background: var(--ambar);
+  box-shadow: none;
+}
+
+.passo output {
+  min-width: 34px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Chave liga/desliga */
+.chave-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  padding: 14px 18px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+
+.chave-linha b {
+  display: block;
+  font-size: 16px;
+}
+
+.chave-linha .dica {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.chave {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 17px;
+  background: var(--controle);
+  transition: background .15s;
+}
+
+.chave::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 33, 61, .25);
+  transition: transform .15s;
+}
+
+.chave[aria-checked="true"] {
+  background: var(--ambar);
+}
+
+.chave[aria-checked="true"]::after {
+  transform: translateX(22px);
+}
+
+/* Escolha entre Carro e Ferramenta */
+.tipos-gasto {
+  display: flex;
+  gap: 12px;
+}
+
+.tipo-gasto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 8px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--fundo);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tipo-gasto[aria-pressed="true"] {
+  background: var(--ambar-claro);
+  box-shadow: inset 0 0 0 2px var(--ambar);
+  font-weight: 800;
+}
+
+.tipo-gasto .bolinha {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neutro-bg);
+}
+
+.tipo-gasto[data-tipo="ferramenta"] .bolinha {
+  background: var(--pend-bg);
+  color: var(--pend);
+}
+
+.busca {
+  position: relative;
+}
+
+.busca .icone {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  color: var(--mudo);
+}
+
+.busca input {
+  height: 54px;
+  padding-left: 52px;
+  border-radius: 27px;
+  background: #fff;
+  font-size: 16px;
+  box-shadow: var(--sombra);
+}

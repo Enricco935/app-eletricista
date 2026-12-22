@@ -1,104 +1,79 @@
 // Tela de "Novo serviço" e de "Editar serviço": é o mesmo formulário.
-import {db, lerConfig} from '../db.js';
-import {calcular, GASTOS} from '../calc.js';
+import {db, nomesContratantes} from '../db.js';
+import {calcular, GASTOS_DO_SERVICO} from '../calc.js';
 import {esc, brl, hoje, mesDe, lerDinheiro, lerNumero, centavosParaCampo, numeroParaCampo} from '../fmt.js';
-import {tela, $, $$, TIPOS, estado, ir, avisar, tituloComVoltar, card, linha, campo, campoDinheiro} from '../ui.js';
+import {icone} from '../icones.js';
+import {topoComVoltar, card, hero, linha, campo, campoDinheiro, campoLink, botao} from '../componentes.js';
+import {folhaContratante, folhaTipoServico, folhaAdicionarItem, folhaNovaEmpresa} from '../seletores.js';
+import {tela, $, $$, TIPOS_SERVICO, estado, ir, avisar} from '../ui.js';
 
-/* ---------- Cartões do formulário ---------- */
+/* ---------- Cartões ---------- */
 
-const opcoes = (lista, rotulo = x => x) => lista.map(x => `<option value="${esc(x.valor ?? x)}">${esc(rotulo(x))}</option>`).join('');
+const NOVA_EMPRESA = '<button type="button" class="link-pequeno" id="nova-empresa">+ Nova empresa</button>';
 
-function cartaoDados(contratantes) {
-  const empresas = contratantes.map(c => ({valor: c.id, nome: c.nome}));
-  return card('Dados do serviço', `
-    <div><label for="data">Data</label><input id="data" type="date" value="${hoje()}"></div>
-    ${campo({id: 'nome', rotulo: 'Nome do serviço', placeholder: 'Ex.: Carlos Almeida', dica: 'Em geral é o nome do cliente ou da casa onde você foi.'})}
-    <div><label for="contr">Contratante</label>
-      <select id="contr">
-        <option value="">Cliente direto (sem empresa)</option>${opcoes(empresas, e => e.nome)}<option value="__nova">+ Nova empresa…</option>
-      </select>
-      <input id="contrNova" placeholder="Nome da empresa" hidden class="espaco-acima"></div>
-    <div><label for="tipo">Tipo de serviço</label>
-      <select id="tipo">${opcoes(Object.entries(TIPOS).map(([valor, nome]) => ({valor, nome})), t => t.nome)}</select></div>`);
-}
+const cartaoDados = (s, nomeEmpresa) => card('Dados do serviço', `
+  ${campo({id: 'data', rotulo: 'Data', tipo: 'date', valor: s.data})}
+  ${campo({id: 'nome', rotulo: 'Nome do serviço', valor: s.nomeServico, placeholder: 'Ex.: Carlos Almeida'})}
+  ${campoLink({id: 'contratante', rotulo: 'Contratante', texto: nomeEmpresa, acao: NOVA_EMPRESA})}
+  ${campoLink({id: 'tipo', rotulo: 'Tipo de serviço', texto: TIPOS_SERVICO[s.tipo]})}`);
 
-const cartaoItens = catalogo => card('Itens instalados', `
-  <div id="itens" class="coluna"></div>
-  <select id="addItem" aria-label="Adicionar item">
-    <option value="">+ Adicionar item</option>${opcoes(catalogo)}<option value="__outro">Outro (digitar)…</option>
-  </select>`);
+const cartaoItens = () => card('Itens instalados', `
+  <div id="itens" style="display:flex;flex-direction:column;gap:10px"></div>
+  <button type="button" class="btn-tracejado" id="add-item">${icone('plus', 18, 2.4)}Adicionar outro item</button>`);
 
-const cartaoValor = () => card('Valor cobrado', campoDinheiro('cobrado', 'Valor cobrado (R$)'));
+const cartaoValor = s => card('', campoDinheiro('cobrado', 'Valor cobrado', centavosParaCampo(s.valorCobrado)));
 
-const cartaoDeslocamento = (veiculo, gasolina) => card('Deslocamento', `
-  <div class="mudo texto-pequeno">Carro: ${esc(veiculo.nome)} · ${numeroParaCampo(veiculo.consumo)} km/l</div>
-  <div class="grade">
-    ${campo({id: 'km', rotulo: 'Km rodado', placeholder: '0', modo: 'decimal'})}
-    ${campo({id: 'gas', rotulo: 'Gasolina (R$/l)', valor: centavosParaCampo(gasolina), modo: 'decimal'})}
-  </div>
-  ${campoDinheiro('vkm', 'Valor recebido por km rodado (R$/km)', '', 'Deixe vazio se não recebeu nada por km.')}`);
+const cartaoDeslocamento = s => card('Deslocamento', `<div class="grade">
+  ${campo({id: 'km', rotulo: 'Km rodado', valor: numeroParaCampo(s.km), placeholder: '0', modo: 'decimal'})}
+  ${campoDinheiro('vkm', 'Recebido por km (R$)', centavosParaCampo(s.valorPorKm))}</div>`);
 
-const cartaoGastos = () => card('Gastos do serviço',
-  `<div class="grade">${GASTOS.map(([chave, nome]) => campoDinheiro('g_' + chave, nome)).join('')}</div>`);
+const cartaoGastos = s => card('Gastos do serviço',
+  `<div class="grade">${GASTOS_DO_SERVICO.map(([chave, nome]) =>
+    campoDinheiro('g_' + chave, nome, centavosParaCampo((s.gastos || {})[chave]))).join('')}</div>`);
 
-const cartaoPagamento = () => `<section class="card">
-  <label class="liga" for="pago"><span><b>Já recebi o pagamento</b><span class="dica bloco">Desligado = fica pendente.</span></span><input id="pago" type="checkbox"></label>
-  <div><label for="obs">Observação</label><textarea id="obs"></textarea></div></section>`;
+const chavePagamento = pago => `<div class="chave-linha">
+  <div><b id="pago-rotulo">Já recebi o pagamento</b><div class="dica">Deixe desligado se ficou pendente</div></div>
+  <button type="button" class="chave" id="pago" role="switch" aria-checked="${pago}" aria-labelledby="pago-rotulo"></button></div>`;
 
-const cartaoResultado = () => `<section class="resultado" aria-live="polite"><h2>Resultado deste serviço</h2><div id="res" class="coluna"></div></section>`;
+const cartaoObservacao = obs => card('', `<div class="campo"><label for="obs">Observação</label><textarea id="obs">${esc(obs)}</textarea></div>`);
 
-/* ---------- Ler e preencher os campos ---------- */
+const cartaoResultado = () => hero(`<div class="rotulo">Resultado deste serviço</div><div id="res" style="display:flex;flex-direction:column;gap:14px"></div>`);
 
-const campoPorId = id => $('#' + id);
+/* ---------- Leitura dos campos ---------- */
 
 function lerValores() {
-  const gastos = Object.fromEntries(GASTOS.map(([chave]) => [chave, lerDinheiro(campoPorId('g_' + chave).value)]));
   return {
-    valorCobrado: lerDinheiro(campoPorId('cobrado').value),
-    km: lerNumero(campoPorId('km').value),
-    precoGasolina: lerDinheiro(campoPorId('gas').value),
-    valorPorKm: lerDinheiro(campoPorId('vkm').value),
-    gastos
+    valorCobrado: lerDinheiro($('#cobrado').value),
+    km: lerNumero($('#km').value),
+    valorPorKm: lerDinheiro($('#vkm').value),
+    gastos: Object.fromEntries(GASTOS_DO_SERVICO.map(([chave]) => [chave, lerDinheiro($('#g_' + chave).value)]))
   };
-}
-
-function preencher(s) {
-  const valores = {
-    data: s.data, nome: s.nomeServico, contr: s.contratanteId ?? '', tipo: s.tipo, obs: s.obs || '',
-    cobrado: centavosParaCampo(s.valorCobrado), km: numeroParaCampo(s.km),
-    gas: centavosParaCampo(s.precoGasolina), vkm: centavosParaCampo(s.valorPorKm)
-  };
-  for (const [chave] of GASTOS) valores['g_' + chave] = centavosParaCampo((s.gastos || {})[chave]);
-  for (const [id, valor] of Object.entries(valores)) campoPorId(id).value = valor;
-  campoPorId('pago').checked = !!s.pago;
 }
 
 /* ---------- Comportamento ---------- */
 
 // Mostra o resultado e refaz a conta a cada tecla.
-function ligarResultado(veiculo) {
+function ligarResultado() {
   const atualizar = () => {
-    const valores = lerValores(), r = calcular(valores, veiculo);
+    const valores = lerValores(), r = calcular(valores);
     $('#res').innerHTML = `
-      ${linha('Valor cobrado', brl(valores.valorCobrado))}
-      ${linha('Ganho por km', brl(r.ganhoKm))}
-      ${linha('Gasto com combustível', brl(-r.combustivel))}
-      ${linha('Outros gastos', brl(-r.outros))}
-      <div class="linha total"><span>Lucro</span><strong>${brl(r.lucro)}</strong></div>`;
+      ${linha('Valor cobrado', brl(valores.valorCobrado))}${linha('Ganho por km', brl(r.ganhoKm))}${linha('Outros gastos', brl(-r.outros))}
+      <div class="divisor"></div>${linha('Bruto', brl(r.bruto))}
+      <div class="linha"><span>Lucro</span><span class="lucro-final">${brl(r.lucro)}</span></div>`;
   };
-  $$('#f input, #f select').forEach(el => el.addEventListener('input', atualizar));
+  $$('#f input').forEach(el => el.addEventListener('input', atualizar));
   atualizar();
-  return atualizar;
 }
 
-// Lista de itens com botões + e −. Devolve uma função que entrega a lista atual.
+// Lista de itens com botões + e −. Devolve funções para adicionar um item e para ler a lista.
 function ligarItens(itensIniciais) {
   let itens = itensIniciais;
   const desenhar = () => {
     $('#itens').innerHTML = itens.length ? itens.map((item, i) => `
       <div class="passo"><span class="nome">${esc(item.nome)}</span>
-        <button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir ${esc(item.nome)}">−</button><output>${item.qtd}</output>
-        <button type="button" class="mais" data-i="${i}" data-d="1" aria-label="Aumentar ${esc(item.nome)}">+</button>
+        <div class="contador">
+          <button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir ${esc(item.nome)}">−</button><output>${item.qtd}</output>
+          <button type="button" class="mais" data-i="${i}" data-d="1" aria-label="Aumentar ${esc(item.nome)}">+</button></div>
       </div>`).join('') : '<div class="dica">Nenhum item ainda.</div>';
     $$('#itens button').forEach(b => b.onclick = () => {
       itens[+b.dataset.i].qtd += +b.dataset.d;
@@ -106,48 +81,44 @@ function ligarItens(itensIniciais) {
       desenhar();
     });
   };
-  campoPorId('addItem').onchange = e => {
-    let nome = e.target.value;
-    e.target.value = '';
-    if (nome === '__outro') nome = (prompt('Nome do item:') || '').trim();
-    if (!nome) return;
+  const adicionar = nome => {
     const existente = itens.find(item => item.nome === nome);
     if (existente) existente.qtd++; else itens.push({nome, qtd: 1});
     desenhar();
   };
+  $('#add-item').onclick = () => folhaAdicionarItem({aoEscolher: adicionar});
   desenhar();
   return () => itens;
 }
 
-function ligarContratanteNovo() {
-  campoPorId('contr').onchange = e => {
-    const nova = campoPorId('contrNova');
-    nova.hidden = e.target.value !== '__nova';
-    if (!nova.hidden) nova.focus();
+// Contratante e tipo ficam guardados aqui; os botões abrem as folhas de escolha.
+async function ligarEscolhas(escolha) {
+  const mostrar = (id, texto) => { $('#' + id + '-texto').textContent = texto; };
+  const trocarEmpresa = async id => {
+    escolha.contratanteId = id;
+    mostrar('contratante', id ? (await nomesContratantes()).get(id) : 'Cliente direto (sem empresa)');
   };
+  $('#contratante').onclick = () => folhaContratante({
+    titulo: 'Escolher contratante', atual: escolha.contratanteId ?? '', incluirDireto: true,
+    aoEscolher: id => trocarEmpresa(id || null), aoCriarEmpresa: trocarEmpresa
+  });
+  $('#nova-empresa').onclick = () => folhaNovaEmpresa(trocarEmpresa);
+  $('#tipo').onclick = () => folhaTipoServico({
+    atual: escolha.tipo, aoEscolher: tipo => { escolha.tipo = tipo; mostrar('tipo', TIPOS_SERVICO[tipo]); }
+  });
+  $('#pago').onclick = () => $('#pago').setAttribute('aria-checked', $('#pago').getAttribute('aria-checked') !== 'true');
 }
 
-// Devolve o id do contratante escolhido (criando a empresa nova, se for o caso). undefined = faltou o nome.
-async function resolverContratante() {
-  const escolhido = campoPorId('contr').value;
-  if (escolhido !== '__nova') return escolhido ? +escolhido : null;
-  const nome = campoPorId('contrNova').value.trim();
-  if (!nome) { avisar('Escreva o nome da empresa.'); campoPorId('contrNova').focus(); return undefined; }
-  return db.contratantes.add({nome, telefone: ''});
-}
-
-function ligarSalvar({edit, veiculo, obterItens}) {
+function ligarSalvar({edit, escolha, obterItens}) {
   $('#f').onsubmit = async evento => {
     evento.preventDefault();
-    const nome = campoPorId('nome').value.trim();
-    if (!nome) { avisar('Escreva o nome do serviço.'); campoPorId('nome').focus(); return; }
-    if (!campoPorId('data').value) { avisar('Escolha a data.'); campoPorId('data').focus(); return; }
-    const contratanteId = await resolverContratante();
-    if (contratanteId === undefined) return;
+    const nome = $('#nome').value.trim();
+    if (!nome) { avisar('Escreva o nome do serviço.'); return $('#nome').focus(); }
+    if (!$('#data').value) { avisar('Escolha a data.'); return $('#data').focus(); }
 
     const dados = {
-      data: campoPorId('data').value, nomeServico: nome, contratanteId, tipo: campoPorId('tipo').value,
-      itens: obterItens(), ...lerValores(), pago: campoPorId('pago').checked ? 1 : 0, obs: campoPorId('obs').value.trim()
+      data: $('#data').value, nomeServico: nome, contratanteId: escolha.contratanteId, tipo: escolha.tipo,
+      itens: obterItens(), ...lerValores(), pago: $('#pago').getAttribute('aria-checked') === 'true' ? 1 : 0, obs: $('#obs').value.trim()
     };
     estado.mes = mesDe(dados.data);
     if (edit) {
@@ -155,7 +126,7 @@ function ligarSalvar({edit, veiculo, obterItens}) {
       avisar('Alterações salvas.');
       return ir('#/servico/' + edit.id);
     }
-    await db.servicos.add({...dados, veiculoId: veiculo.id, criadoEm: Date.now()});
+    await db.servicos.add({...dados, criadoEm: Date.now()});
     avisar('Serviço salvo.');
     ir('#/servicos');
   };
@@ -163,28 +134,26 @@ function ligarSalvar({edit, veiculo, obterItens}) {
 
 /* ---------- A tela ---------- */
 
+const SERVICO_NOVO = {data: hoje(), nomeServico: '', contratanteId: null, tipo: 'solar', itens: [], gastos: {}, pago: 0, obs: ''};
+
 export async function formulario(id) {
   const edit = id ? await db.servicos.get(+id) : null;
   if (id && !edit) return ir('#/servicos');
-
-  const [contratantes, veiculoAtivo, gasolina, catalogo] = await Promise.all([
-    db.contratantes.orderBy('nome').toArray(),
-    lerConfig('veiculoAtivo').then(idVeiculo => db.veiculos.get(idVeiculo)),
-    lerConfig('precoGasolina', 600), lerConfig('itens', [])
-  ]);
-  const veiculo = (edit && await db.veiculos.get(edit.veiculoId)) || veiculoAtivo;
+  const servico = edit || {...SERVICO_NOVO, data: hoje()};
+  const empresas = await nomesContratantes();
+  const escolha = {contratanteId: servico.contratanteId ?? null, tipo: servico.tipo};
 
   tela.innerHTML = `
-    ${tituloComVoltar(edit ? 'Editar serviço' : 'Novo serviço', edit ? '#/servico/' + edit.id : '#/inicio')}
-    <form id="f" class="coluna" novalidate>
-      ${cartaoDados(contratantes)}${cartaoItens(catalogo)}${cartaoValor()}${cartaoDeslocamento(veiculo, gasolina)}
-      ${cartaoGastos()}${cartaoPagamento()}${cartaoResultado()}
-      <button class="btn ambar" type="submit">${edit ? 'Salvar alterações' : 'Salvar serviço'}</button>
+    ${topoComVoltar(edit ? 'Editar serviço' : 'Novo serviço', edit ? '#/servico/' + edit.id : '#/inicio')}
+    <form id="f" style="display:flex;flex-direction:column;gap:16px" novalidate>
+      ${cartaoDados(servico, empresas.get(escolha.contratanteId) || 'Cliente direto (sem empresa)')}${cartaoItens()}${cartaoValor(servico)}
+      ${cartaoDeslocamento(servico)}${cartaoGastos(servico)}${chavePagamento(!!servico.pago)}${cartaoObservacao(servico.obs || '')}
+      ${cartaoResultado()}
+      ${botao({texto: edit ? 'Salvar alterações' : 'Salvar serviço', tipo: 'ambar', tamanho: 'm58', enviar: true})}
     </form>`;
 
-  if (edit) preencher(edit);
-  ligarContratanteNovo();
-  const obterItens = ligarItens(edit ? structuredClone(edit.itens || []) : []);
-  ligarResultado(veiculo);
-  ligarSalvar({edit, veiculo, obterItens});
+  ligarEscolhas(escolha);
+  const obterItens = ligarItens(structuredClone(servico.itens || []));
+  ligarResultado();
+  ligarSalvar({edit, escolha, obterItens});
 }

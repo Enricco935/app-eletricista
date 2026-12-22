@@ -1,0 +1,107 @@
+/* Folha que sobe de baixo (escolher contratante, tipo, item; filtro; cadastros rápidos) */
+
+.folha-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(20, 33, 61, .55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: aparecer .15s ease-out;
+}
+
+.folha {
+  width: min(100% - 20px, 500px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  margin-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding: 10px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 -8px 40px rgba(20, 33, 61, .3);
+  animation: subir .2s ease-out;
+}
+
+.folha .puxador {
+  align-self: center;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--controle);
+}
+
+.folha-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.folha-topo h2 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+}
+
+.folha-topo button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.folha .subtitulo-grupo {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mudo);
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--fundo);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.opcao small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mudo);
+}
+
+.opcao.sub {
+  min-height: 60px;
+}
+
+.opcao[aria-checked="true"] {
+  background: var(--ambar-claro);
+  box-shadow: inset 0 0 0 2px var(--ambar);
+  font-weight: 700;
+}
+
+@keyframes subir {
+  from { transform: translateY(40px); opacity: 0; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}

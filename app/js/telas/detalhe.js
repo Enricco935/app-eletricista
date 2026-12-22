@@ -1,42 +1,45 @@
+// Detalhe de um serviço: quanto vale, itens, resultado, observação, editar e excluir.
 import {db} from '../db.js';
-import {calcular, GASTOS, valorTotal} from '../calc.js';
-import {esc, brl, dataBR, numeroParaCampo} from '../fmt.js';
-import {tela, $, TIPOS, ir, avisar, tituloComVoltar, card, linha} from '../ui.js';
+import {calcular, valorTotal} from '../calc.js';
+import {esc, brl, dataBR} from '../fmt.js';
+import {topoComVoltar, card, hero, linha, botao, selo} from '../componentes.js';
+import {tela, $, TIPOS_SERVICO, ir, avisar} from '../ui.js';
 
-const cartaoPagamento = (s, contratante) => s.pago
-  ? `<div class="card"><span class="selo pago">Pago</span><button id="pagar" class="btn">Marcar como pendente</button></div>`
-  : `<div class="receber coluna">
-       <div class="linha"><b>${esc(contratante ? contratante.nome : 'O cliente')} ainda não pagou</b><strong class="valor-grande">${brl(valorTotal(s))}</strong></div>
-       <button id="pagar" class="btn tinta">Marcar como pago</button></div>`;
+function cartaoPagamento(s, contratante) {
+  const quem = esc(contratante ? contratante.nome : 'O cliente');
+  return hero(`
+    <div class="hero-topo"><div><b style="font-size:15px">${esc(s.nomeServico)}</b>
+      <div class="rotulo" style="font-size:12px;margin-top:2px">${dataBR(s.data)} · ${esc(TIPOS_SERVICO[s.tipo] || '')}</div></div>
+      <span class="selo ${s.pago ? 'pago' : 'pend'}">${s.pago ? 'Pago' : 'Pendente'}</span></div>
+    <div><div class="rotulo" style="font-size:13px">${quem} ${s.pago ? 'já pagou' : 'ainda não pagou'}</div>
+      <div class="numero" style="margin-top:4px">${brl(valorTotal(s))}</div></div>
+    ${botao({texto: s.pago ? 'Marcar como pendente' : 'Marcar como pago', tipo: s.pago ? 'branco' : 'ambar', id: 'pagar', icon: s.pago ? '' : 'check', tamanho: 'm52'})}`);
+}
 
-function cartaoResultado(s, resultado) {
-  const gastos = s.gastos || {};
+const cartaoItens = itens => card('Itens instalados',
+  `<div style="display:flex;flex-direction:column;gap:10px">${itens.map(i => `<div class="item-instalado"><span>${esc(i.nome)}</span><output>${i.qtd}</output></div>`).join('')}</div>`);
+
+function cartaoResultado(s) {
+  const r = calcular(s);
   return card('Resultado deste serviço', `
-    ${linha('Valor cobrado', brl(s.valorCobrado), true)}
-    ${linha(`Ganho por km (${numeroParaCampo(s.km) || 0} km)`, brl(resultado.ganhoKm), true)}
-    ${linha('Gasto com combustível', brl(-resultado.combustivel), true)}
-    ${GASTOS.map(([chave, nome]) => linha(nome, brl(-(gastos[chave] || 0)), true)).join('')}
-    <div class="linha soma"><span>Lucro</span><strong class="lucro">${brl(resultado.lucro)}</strong></div>`);
+    ${linha('Valor cobrado', brl(s.valorCobrado))}${linha('Ganho por km', brl(r.ganhoKm))}${linha('Outros gastos', brl(-r.outros))}
+    <div class="linha separada">${'<span class="mudo">Bruto</span>'}<b>${brl(r.bruto)}</b></div>
+    <div class="linha"><span class="mudo">Lucro</span><span class="lucro">${brl(r.lucro)}</span></div>`, 'grande');
 }
 
 export async function detalhe(id) {
   const s = await db.servicos.get(+id);
   if (!s) return ir('#/servicos');
-  const [veiculo, contratante] = await Promise.all([
-    db.veiculos.get(s.veiculoId), s.contratanteId ? db.contratantes.get(s.contratanteId) : null
-  ]);
-  const itens = s.itens || [];
+  const contratante = s.contratanteId ? await db.contratantes.get(s.contratanteId) : null;
 
   tela.innerHTML = `
-    ${tituloComVoltar('Serviço', '#/servicos')}
-    <div><h1>${esc(s.nomeServico)}</h1>
-      <div class="mudo">${esc(contratante ? contratante.nome : 'Cliente direto')} · ${esc(TIPOS[s.tipo] || '')} · ${dataBR(s.data)}</div></div>
+    ${topoComVoltar('Serviço', '#/servicos')}
     ${cartaoPagamento(s, contratante)}
-    ${itens.length ? card('Itens instalados', itens.map(i => linha(esc(i.nome), i.qtd)).join('')) : ''}
-    ${cartaoResultado(s, calcular(s, veiculo))}
-    ${s.obs ? card('Observação', `<div>${esc(s.obs)}</div>`) : ''}
-    <a class="btn" href="#/editar/${s.id}">Editar serviço</a>
-    <button id="excluir" class="btn perigo">Excluir serviço</button>`;
+    ${(s.itens || []).length ? cartaoItens(s.itens) : ''}
+    ${cartaoResultado(s)}
+    ${s.obs ? card('Observação', `<div class="aviso-amarelo">${esc(s.obs)}</div>`) : ''}
+    <div class="dupla-botoes">${botao({texto: 'Editar', tipo: 'branco', href: '#/editar/' + s.id, icon: 'edit', tamanho: 'm54'})}
+      ${botao({texto: 'Excluir', tipo: 'perigo', id: 'excluir', icon: 'trash', tamanho: 'm54'})}</div>`;
 
   $('#pagar').onclick = async () => { await db.servicos.update(s.id, {pago: s.pago ? 0 : 1}); detalhe(id); };
   $('#excluir').onclick = async () => {

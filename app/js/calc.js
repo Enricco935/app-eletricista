@@ -1,26 +1,21 @@
-// Os quatro gastos de um serviço: [chave no banco, nome na tela].
-export const GASTOS = [['ferramenta', 'Ferramenta'], ['extra', 'Extra'], ['carro', 'Gasto com carro'], ['ajudante', 'Ajudante']];
+// Contas de um serviço. Nada disso é gravado: é calculado sempre que precisa.
+//
+//   ganho por km = valor recebido por km × km rodado   (o km NÃO entra em gasolina)
+//   bruto        = valor cobrado + ganho por km
+//   lucro        = bruto − gasto extra − ajudante
+//
+// Carro e ferramenta não pertencem ao serviço: são gastos avulsos (ver resumos.js).
 
-// Tudo que é conta fica aqui. Nada disso é gravado: é calculado sempre que precisa.
-export function calcular(servico, veiculo) {
-  const km = servico.km || 0;
-  const consumo = veiculo && veiculo.consumo > 0 ? veiculo.consumo : 0;
-  const combustivel = consumo ? Math.round((km / consumo) * (servico.precoGasolina || 0)) : 0;
-  const ganhoKm = Math.round((servico.valorPorKm || 0) * km);
-  const g = servico.gastos || {};
-  const outros = GASTOS.reduce((total, [chave]) => total + (g[chave] || 0), 0);
-  const lucro = (servico.valorCobrado || 0) + ganhoKm - combustivel - outros;
-  return {combustivel, ganhoKm, outros, lucro};
+// Os gastos que ficam dentro do serviço: [chave no banco, nome na tela].
+export const GASTOS_DO_SERVICO = [['extra', 'Gasto extra'], ['ajudante', 'Ajudante']];
+
+export function calcular(servico) {
+  const ganhoKm = Math.round((servico.valorPorKm || 0) * (servico.km || 0));
+  const gastos = servico.gastos || {};
+  const outros = GASTOS_DO_SERVICO.reduce((total, [chave]) => total + (gastos[chave] || 0), 0);
+  const bruto = (servico.valorCobrado || 0) + ganhoKm;
+  return {ganhoKm, outros, bruto, lucro: bruto - outros};
 }
 
-// Quanto o contratante deve pagar por este serviço (valor cobrado + o que recebe por km).
-export const valorTotal = s => (s.valorCobrado || 0) + Math.round((s.valorPorKm || 0) * (s.km || 0));
-
-export function resumoDoMes(servicos, veiculos) {
-  let lucro = 0, aReceber = 0;
-  for (const s of servicos) {
-    lucro += calcular(s, veiculos.get(s.veiculoId)).lucro;
-    if (!s.pago) aReceber += valorTotal(s);
-  }
-  return {lucro, aReceber};
-}
+// Quanto o contratante deve pagar por este serviço.
+export const valorTotal = servico => calcular(servico).bruto;

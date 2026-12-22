@@ -1,65 +1,79 @@
+// Contratantes: as empresas para quem ele trabalha. Tocar na empresa abre os serviços dela.
 import {db} from '../db.js';
 import {valorTotal} from '../calc.js';
+import {abrirFolha} from '../folha.js';
 import {esc, brl} from '../fmt.js';
-import {tela, $, $$, titulo, avisar, campo} from '../ui.js';
+import {icone} from '../icones.js';
+import {topoComVoltar, card, lista, avatar, selo, campo, botao} from '../componentes.js';
+import {folhaNovaEmpresa} from '../seletores.js';
+import {tela, $, $$, estado, ir, avisar} from '../ui.js';
 
 const soma = servicos => servicos.reduce((total, s) => total + valorTotal(s), 0);
 
-function cartaoContratante(c, servicosDele) {
-  const deve = soma(servicosDele.filter(s => !s.pago));
-  const quantos = servicosDele.length;
-  return `<div class="card card-compacto">
-    <div class="linha"><b class="nome-grande">${esc(c.nome)}</b><span class="selo ${deve ? 'pend' : 'pago'}">${deve ? 'Deve ' + brl(deve) : 'Em dia'}</span></div>
-    <div class="linha mudo"><span>${esc(c.telefone || '')}</span><span>${quantos} serviço${quantos === 1 ? '' : 's'} · ${brl(soma(servicosDele))}</span></div>
-    <div class="acoes"><button class="btn pequeno largo" data-editar="${c.id}">Editar</button><button class="btn pequeno largo perigo" data-excluir="${c.id}">Excluir</button></div>
-  </div>`;
+function linhaEmpresa(c, servicosDela) {
+  const deve = soma(servicosDela.filter(s => !s.pago));
+  const quantos = servicosDela.length;
+  return `<div class="item-lista">
+    <button type="button" class="abrir" data-abrir="${c.id}">
+      ${avatar(c.nome, deve ? 'pend' : 'pago', true)}
+      <span class="corpo"><span class="nome-linha"><span class="titulo">${esc(c.nome)}</span>${selo(deve ? 'Deve ' + brl(deve) : 'Em dia', deve ? 'pend' : 'pago')}</span>
+        <span class="sub" style="display:block">${esc(c.telefone || 'Sem telefone')}</span>
+        <span class="data" style="display:block">${quantos} serviço${quantos === 1 ? '' : 's'} · ${brl(soma(servicosDela))}</span></span>
+    </button>
+    <button type="button" class="editar" data-editar="${c.id}" aria-label="Editar ${esc(c.nome)}">${icone('edit', 18, 2.2)}</button></div>`;
 }
 
-const formularioNova = () => `<form id="nova" class="card"><h2>Nova empresa</h2>
-  ${campo({id: 'cn', rotulo: 'Nome'})}${campo({id: 'ct', rotulo: 'Telefone (opcional)', modo: 'tel'})}
-  <button class="btn ambar" type="submit">Adicionar</button></form>`;
-
-function ligarAcoes(lista, todosServicos) {
-  const empresaDoBotao = botao => lista.find(c => c.id === +(botao.dataset.editar || botao.dataset.excluir));
-
-  $$('[data-editar]').forEach(b => b.onclick = async () => {
-    const c = empresaDoBotao(b);
-    const nome = prompt('Nome da empresa:', c.nome);
-    if (nome === null) return;
-    if (!nome.trim()) return avisar('O nome não pode ficar vazio.');
-    const telefone = prompt('Telefone (pode deixar vazio):', c.telefone || '');
-    if (telefone === null) return;
-    await db.contratantes.update(c.id, {nome: nome.trim(), telefone: telefone.trim()});
-    contratantes();
+function folhaEditar(empresa, temServicos, depois) {
+  abrirFolha({
+    titulo: 'Editar empresa',
+    corpo: `${campo({id: 'ee-nome', rotulo: 'Nome', valor: empresa.nome})}${campo({id: 'ee-tel', rotulo: 'Telefone (opcional)', valor: empresa.telefone || '', modo: 'tel'})}
+      ${botao({texto: 'Salvar alterações', tipo: 'ambar', id: 'ee-salvar'})}${botao({texto: 'Excluir empresa', tipo: 'perigo', id: 'ee-excluir', icon: 'trash', tamanho: 'm54'})}`,
+    ligar(raiz, fechar) {
+      raiz.querySelector('#ee-salvar').onclick = async () => {
+        const nome = raiz.querySelector('#ee-nome').value.trim();
+        if (!nome) return avisar('O nome não pode ficar vazio.');
+        await db.contratantes.update(empresa.id, {nome, telefone: raiz.querySelector('#ee-tel').value.trim()});
+        fechar();
+        depois();
+      };
+      raiz.querySelector('#ee-excluir').onclick = async () => {
+        if (temServicos) return avisar('Essa empresa tem serviços. Não dá para excluir.');
+        if (!confirm('Excluir ' + empresa.nome + '?')) return;
+        await db.contratantes.delete(empresa.id);
+        fechar();
+        depois();
+      };
+    }
   });
-
-  $$('[data-excluir]').forEach(b => b.onclick = async () => {
-    const c = empresaDoBotao(b);
-    if (todosServicos.some(s => s.contratanteId === c.id)) return avisar('Essa empresa tem serviços. Não dá para excluir.');
-    if (!confirm('Excluir ' + c.nome + '?')) return;
-    await db.contratantes.delete(c.id);
-    contratantes();
-  });
-}
-
-function ligarNova() {
-  $('#nova').onsubmit = async evento => {
-    evento.preventDefault();
-    const nome = $('#cn').value.trim();
-    if (!nome) return avisar('Escreva o nome da empresa.');
-    await db.contratantes.add({nome, telefone: $('#ct').value.trim()});
-    contratantes();
-  };
 }
 
 export async function contratantes() {
-  const [lista, todosServicos] = await Promise.all([db.contratantes.orderBy('nome').toArray(), db.servicos.toArray()]);
-  const cartoes = lista.map(c => cartaoContratante(c, todosServicos.filter(s => s.contratanteId === c.id))).join('');
+  const [empresas, servicos] = await Promise.all([db.contratantes.orderBy('nome').toArray(), db.servicos.toArray()]);
+  const dela = c => servicos.filter(s => s.contratanteId === c.id);
 
+  const botaoNova = `<button type="button" class="btn-pequeno" id="nova">${icone('plus', 20, 2.6)}Nova</button>`;
   tela.innerHTML = `
-    ${titulo('Contratantes')}
-    ${formularioNova()}
-    ${cartoes || '<p class="vazio">Nenhuma empresa ainda.</p>'}`;
-  ligarNova();
-  ligarAcoes(lista, todosServicos);
+    ${topoComVoltar('Contratantes', '#/ajustes', botaoNova)}
+    <div class="busca"><label for="busca" style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar empresa</label>${icone('search', 22, 2.2)}<input id="busca" type="search" placeholder="Buscar empresa" autocomplete="off"></div>
+    <div id="empresas"></div>`;
+
+  const desenhar = () => {
+    const termo = $('#busca').value.trim().toLowerCase();
+    const visiveis = empresas.filter(c => c.nome.toLowerCase().includes(termo));
+    $('#empresas').innerHTML = visiveis.length
+      ? card('', lista(visiveis.map(c => linhaEmpresa(c, dela(c)))), 'sem-espaco')
+      : `<p class="vazio">${empresas.length ? 'Nenhuma empresa com esse nome.' : 'Nenhuma empresa ainda.'}</p>`;
+    $$('[data-abrir]').forEach(b => b.onclick = () => {
+      estado.contratanteId = +b.dataset.abrir;
+      estado.filtro = 'todos';
+      ir('#/servicos');
+    });
+    $$('[data-editar]').forEach(b => b.onclick = () => {
+      const empresa = empresas.find(c => c.id === +b.dataset.editar);
+      folhaEditar(empresa, dela(empresa).length > 0, contratantes);
+    });
+  };
+  $('#busca').oninput = desenhar;
+  $('#nova').onclick = () => folhaNovaEmpresa(contratantes);
+  desenhar();
 }

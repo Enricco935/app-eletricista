@@ -1,0 +1,461 @@
+/* Listas e controles de filtro: linhas, fichas, seletor de mês, abas Ano/Mês, atalhos do início */
+
+.lista > * {
+  position: relative;
+}
+
+/* Fio entre as linhas, começando depois do avatar */
+.lista > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 62px;
+  right: 0;
+  height: 1px;
+  background: var(--linha);
+}
+
+.item-lista {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  width: 100%;
+  text-align: left;
+}
+
+.item-lista .corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-lista .titulo {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.item-lista .sub {
+  font-size: 13px;
+  color: var(--mudo);
+  margin-top: 2px;
+}
+
+.item-lista .data {
+  font-size: 12px;
+  color: var(--apagado);
+  margin-top: 2px;
+}
+
+.item-lista .valor {
+  text-align: right;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.item-lista .valor .selo {
+  display: block;
+  width: max-content;
+  margin: 4px 0 0 auto;
+}
+
+.item-lista .nome-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-lista .nome-linha .titulo {
+  font-size: 17px;
+}
+
+.item-lista .editar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo);
+  color: var(--mudo);
+}
+
+.icone-gasto {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neutro-bg);
+}
+
+.icone-gasto.ferramenta {
+  background: var(--pend-bg);
+  color: var(--pend);
+}
+
+.secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.secao h2 {
+  font-size: 17px;
+  letter-spacing: -.2px;
+}
+
+.secao a {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--link);
+}
+
+/* Fichas de filtro */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--sombra);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.filtro-contratante {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--sombra);
+  font-size: 15px;
+  color: var(--mudo);
+  font-weight: 600;
+}
+
+.filtro-contratante span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filtro-contratante strong {
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+.filtro-contratante .icone:first-child {
+  color: var(--tinta);
+}
+
+/* Linha com seletor de mês e botão de adicionar */
+.barra-mes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mes {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 6px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+
+.mes > span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mes button, .mes a {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seg {
+  display: flex;
+  padding: 4px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+
+.seg a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.seg a[aria-current="page"] {
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Fichas de totais (Carro / Ferramenta) */
+.totais {
+  display: flex;
+  gap: 12px;
+}
+
+.total-ficha {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+
+.total-ficha .icone-gasto {
+  width: 40px;
+  height: 40px;
+}
+
+.total-ficha small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mudo);
+}
+
+.total-ficha b {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+  margin-top: 2px;
+}
+
+/* Atalhos redondos da tela inicial */
+.atalhos {
+  display: flex;
+  gap: 8px;
+}
+
+.atalhos a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.atalhos .bolinha {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+
+.atalhos .bolinha.ambar {
+  background: var(--ambar);
+  box-shadow: none;
+}
+
+.a-receber {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.a-receber .bolinha {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pend-bg);
+  color: var(--pend);
+}
+
+.a-receber .texto {
+  flex: 1;
+}
+
+.a-receber small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mudo);
+}
+
+.a-receber strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.6px;
+  margin-top: 2px;
+}
+
+/* Linha de menu (Ajustes) */
+.menu-linha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+}
+
+.menu-linha .texto {
+  flex: 1;
+}
+
+.menu-linha b {
+  display: block;
+  font-size: 16px;
+}
+
+.menu-linha small {
+  display: block;
+  font-size: 13px;
+  color: var(--mudo);
+  margin-top: 2px;
+}
+
+.menu-linha > .icone:last-child {
+  color: var(--apagado);
+}
+
+.menu-linha .icone-gasto {
+  width: 46px;
+  height: 46px;
+}
+
+/* Itens dos serviços agrupados por tipo */
+.grupo-itens h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mudo);
+}
+
+.pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pilula-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--fundo);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pilula-item .icone {
+  color: var(--mudo);
+}
+
+.pilula-item.selecionada {
+  background: var(--ambar-claro);
+  box-shadow: inset 0 0 0 2px var(--ambar);
+}
+
+/* Itens instalados no detalhe */
+.item-instalado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 6px 0 16px;
+  border-radius: 18px;
+  background: var(--fundo);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.item-instalado output {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow: var(--sombra);
+}
+
+.dupla-botoes {
+  display: flex;
+  gap: 12px;
+}
+
+.dupla-botoes > * {
+  flex: 1;
+}
+
+/* Linha de empresa: o corpo abre os serviços, o lápis edita */
+.item-lista .abrir {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.item-lista .abrir .corpo {
+  flex: 1;
+  min-width: 0;
+}

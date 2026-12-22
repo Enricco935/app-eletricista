@@ -1,123 +1,93 @@
-/* Relatórios: seletor Ano/Mês, gráfico de barras e barras de gasto */
+/* Relatórios: gráfico de barras do ano e barras de comparação */
 
-.seg {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 4px;
-  background: #fff;
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-  padding: 4px;
+.barra-info .linha {
+  align-items: baseline;
 }
 
-.seg a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  border-radius: 6px;
-  font-weight: 600;
+.barra-info .linha span {
   font-size: 15px;
+  font-weight: 600;
 }
 
-.seg a[aria-current=page] {
-  background: var(--tinta);
-  color: #fff;
-  font-weight: 700;
+.barra-info .linha b {
+  font-size: 16px;
+  font-weight: 800;
 }
 
-.btn-seta {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
+.trilho {
+  height: 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  background: var(--fundo);
+}
+
+.trilho > div {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.barra-info .dica {
+  margin-top: 6px;
 }
 
 .grafico {
   position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 4px;
-  height: 170px;
-  border-bottom: 1px solid var(--campo);
+  gap: 2px;
 }
 
-.barra {
+.grafico .barra {
   flex: 1;
-  min-width: 0;
-  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
 }
 
-.barra .b {
-  width: 100%;
-  background: var(--tinta);
-  border-radius: 4px 4px 0 0;
-  display: block;
+.grafico .rot {
+  height: 16px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.barra .rot {
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 2px;
-  white-space: nowrap;
-  min-height: 14px;
+.grafico .b {
+  width: 16px;
+  border-radius: 8px;
+  background: #CBD3E6;
+}
+
+.grafico .barra.atual .b {
+  background: var(--ambar);
 }
 
 .media-linha {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1.5px dashed #C98A00;
+  border-top: 1.5px dashed var(--tinta);
+  opacity: .55;
   pointer-events: none;
 }
 
 .media-rot {
   position: absolute;
   left: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--pend);
+  font-size: 11px;
+  font-weight: 700;
   pointer-events: none;
 }
 
-.meses {
+.nomes-meses {
   display: flex;
-  gap: 4px;
-  margin-top: -6px;
-  font-size: 11px;
-  color: var(--mudo);
-  text-align: center;
+  gap: 2px;
 }
 
-.meses span {
+.nomes-meses span {
   flex: 1;
-  min-width: 0;
-}
-
-.trilho {
-  height: 10px;
-  border-radius: 5px;
-  background: var(--fundo);
-  margin-top: 6px;
-}
-
-.trilho div {
-  height: 10px;
-  border-radius: 5px;
-  min-width: 0;
-}
-
-.linha .valor-medio {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.dica-colada {
-  margin-top: -8px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mudo);
 }

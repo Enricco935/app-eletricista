@@ -2,40 +2,47 @@
 import {iniciar} from './db.js';
 import {esc} from './fmt.js';
 import {tela} from './ui.js';
+import {desenharAbas, marcarAba} from './navegacao.js';
 import {inicio} from './telas/inicio.js';
 import {servicos} from './telas/servicos.js';
 import {formulario} from './telas/formulario.js';
 import {detalhe} from './telas/detalhe.js';
+import {gastos} from './telas/gastos.js';
+import {gasto} from './telas/gasto.js';
 import {contratantes} from './telas/contratantes.js';
 import {ajustes} from './telas/ajustes.js';
+import {itens, itemForm} from './telas/itens.js';
 import {relatorioAno, relatorioMes} from './telas/relatorio.js';
 
-// Para cada endereço: qual tela abre, qual aba fica destacada e se a barra de abas aparece.
+// Para cada endereço: qual tela abre, qual aba fica destacada e se a barra de abas aparece
+// (as telas de dentro, com seta de voltar, não mostram a barra).
 const ROTAS = {
   inicio:          {tela: inicio,       aba: 'inicio'},
   servicos:        {tela: servicos,     aba: 'servicos'},
-  novo:            {tela: formulario,   aba: 'inicio',       semAbas: true},
-  editar:          {tela: formulario,   aba: 'servicos',     semAbas: true},
-  servico:         {tela: detalhe,      aba: 'servicos',     semAbas: true},
-  contratantes:    {tela: contratantes, aba: 'contratantes'},
+  gastos:          {tela: gastos,       aba: 'gastos'},
   relatorio:       {tela: relatorioAno, aba: 'relatorio'},
   'relatorio-mes': {tela: relatorioMes, aba: 'relatorio'},
-  ajustes:         {tela: ajustes,      aba: 'ajustes'}
+  ajustes:         {tela: ajustes,      aba: 'ajustes'},
+  novo:            {tela: formulario,   aba: 'inicio',   semAbas: true},
+  editar:          {tela: formulario,   aba: 'servicos', semAbas: true},
+  servico:         {tela: detalhe,      aba: 'servicos', semAbas: true},
+  'novo-gasto':    {tela: gasto,        aba: 'gastos',   semAbas: true},
+  gasto:           {tela: gasto,        aba: 'gastos',   semAbas: true},
+  contratantes:    {tela: contratantes, aba: 'ajustes',  semAbas: true},
+  itens:           {tela: itens,        aba: 'ajustes',  semAbas: true},
+  'novo-item':     {tela: itemForm,     aba: 'ajustes',  semAbas: true},
+  'editar-item':   {tela: itemForm,     aba: 'ajustes',  semAbas: true}
 };
 
 async function mostrarTela() {
   const [, nome = 'inicio', parametro] = (location.hash || '#/inicio').split('/');
   const rota = ROTAS[nome] || ROTAS.inicio;
-
-  document.body.classList.toggle('sem-abas', !!rota.semAbas);
-  document.querySelectorAll('#abas a').forEach(aba => {
-    if (aba.dataset.aba === rota.aba) aba.setAttribute('aria-current', 'page');
-    else aba.removeAttribute('aria-current');
-  });
+  marcarAba(rota.aba, rota.semAbas);
   window.scrollTo(0, 0);
   await rota.tela(parametro);
 }
 
+desenharAbas();
 window.addEventListener('hashchange', mostrarTela);
 iniciar().then(mostrarTela).catch(erro => {
   tela.innerHTML = `<p class="vazio">Não consegui abrir o banco de dados do celular.<br>${esc(erro.message)}</p>`;

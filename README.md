@@ -2,7 +2,7 @@
 
 Controle financeiro simples, feito para o celular, para um eletricista autônomo que presta serviço terceirizado (energia solar e ar-condicionado). Substitui uma planilha que ele preenchia todo dia.
 
-> **Status:** primeira versão funcionando em [`app/`](app): cadastrar, editar e listar serviços, contratantes, relatórios (ano e mês), ajustes e backup com lembrete.
+> **Status:** versão funcionando em [`app/`](app): serviços, gastos avulsos, contratantes, itens, relatórios (ano e mês), ajustes e backup com lembrete.
 
 ## O problema
 
@@ -19,17 +19,17 @@ Um **PWA** (app instalável pelo navegador) gratuito, que funciona offline e gua
 
 ## Telas
 
-Protótipo navegável em [`telas/`](telas) (abra o `1-Inicio.html` no navegador):
+O protótipo visual fica no canvas do Claude (não está neste repositório). O app segue esse protótipo, com estilo de banco digital (azul-marinho e âmbar).
 
-1. Início: lucro do mês, valor a receber e serviços pendentes
-2. Novo serviço: dados, itens instalados, deslocamento, gastos e resultado
-3. Serviços: lista do mês com filtro por pago/pendente
-4. Detalhe do serviço
-5. Contratantes: empresas para quem ele trabalha
-6. Ajustes: carro, preço da gasolina, itens e backup
-7. Editar item
-8. Relatório do ano: lucro anual, média mensal, gastos com ferramenta e carro
-9. Relatório do mês
+Abas da barra de baixo: **Início**, **Serviços**, **Gastos**, **Relatório** e **Ajustes**. Telas sem aba: novo/editar serviço, detalhe, novo/editar gasto, contratantes, itens dos serviços.
+
+## Como o lucro é calculado
+
+- **Ganho por km** = valor recebido por km × km rodado (definido em cada serviço). O km não entra como gasolina.
+- **Bruto do serviço** = valor cobrado + ganho por km.
+- **Lucro do serviço** = bruto − gasto extra − ajudante.
+- **Carro** e **Ferramenta** são gastos avulsos (data, tipo, valor, descrição), sem ligação com serviço.
+- **Lucro do mês/ano** = soma do lucro dos serviços − gastos avulsos.
 
 ## Estrutura do código
 
@@ -38,37 +38,40 @@ app/
 ├── index.html
 ├── sw.js, manifest.webmanifest   (offline e instalação)
 ├── css/
-│   ├── base.css          cores, tipografia, layout geral
-│   ├── componentes.css   cartões, botões, campos, listas
-│   ├── navegacao.css     barra de abas e cabeçalhos
-│   └── relatorio.css     gráfico e barras dos relatórios
+│   ├── base.css         cores, tipografia, layout geral
+│   ├── componentes.css  cartões, destaque azul, botões, selos
+│   ├── formularios.css  campos, passo a passo, chave liga/desliga
+│   ├── listas.css       listas, chips, filtros, itens
+│   ├── navegacao.css    barra de abas flutuante, cabeçalhos, aviso
+│   ├── folha.css        janelas que sobem de baixo (sheets)
+│   └── relatorio.css    gráfico e barras dos relatórios
 └── js/
-    ├── main.js           rotas (#/...) e inicialização
-    ├── db.js             banco (Dexie), configurações, backup
-    ├── calc.js           contas: lucro, combustível, totais
-    ├── fmt.js            dinheiro, datas, textos
-    ├── ui.js             peças de tela reaproveitadas
-    └── telas/            uma tela por arquivo
-        inicio, servicos, formulario, detalhe,
-        contratantes, ajustes, relatorio
+    ├── main.js          rotas (#/...) e inicialização
+    ├── db.js            banco (Dexie) e versões do esquema
+    ├── migracao.js      conversão dos dados antigos
+    ├── backup.js        exportar e importar
+    ├── calc.js          contas de um serviço
+    ├── resumos.js       totais por mês, ano e tipo
+    ├── fmt.js           dinheiro, datas, textos
+    ├── ui.js            estado e utilitários de tela
+    ├── icones.js        ícones
+    ├── componentes.js   peças de HTML reaproveitadas
+    ├── folha.js         janela inferior
+    ├── seletores.js     janelas de escolha (empresa, tipo, itens)
+    ├── navegacao.js     barra de abas
+    └── telas/           uma tela por arquivo
 ```
 
 ## Modelo de dados
 
-Três coleções: **contratantes**, **veículos** e **serviços**. Itens instalados e gastos ficam dentro de cada serviço. O serviço referencia contratante e veículo por id. Lucro, combustível e totais nunca são gravados: são calculados.
-
-![Modelo do banco](docs/modelo-do-banco.png)
-
-Exemplo de um serviço real:
-
-![Exemplo de serviço](docs/exemplo-servico.png)
+Coleções: **contratantes**, **serviços**, **gastos** (avulsos), **itens** (catálogo) e **config**. Itens instalados e os gastos do serviço (extra, ajudante) ficam dentro do serviço. Lucro, bruto e totais nunca são gravados: são calculados. Dados da versão anterior (ferramenta, carro e combustível por serviço) viram gastos avulsos na data do serviço, sem mudar o lucro do mês.
 
 ## Decisões
 
 - **PWA em vez de app nativo (Flutter):** zero custo, sem loja de aplicativos, atualização instantânea.
 - **IndexedDB em vez de SQLite:** nativo do navegador, sem dependência extra.
 - **Contratante separado do nome do serviço:** ele trabalha para empresas, mas chama cada serviço pelo nome da casa do cliente.
-- **Valores históricos copiados no serviço** (como o preço da gasolina do dia), para que mudanças futuras não alterem o passado.
+- **Valores em centavos (inteiros)** para evitar erro de arredondamento.
 
 ## Rodar o app
 

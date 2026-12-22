@@ -1,6 +1,9 @@
+// Banco de dados do celular (IndexedDB, pela biblioteca Dexie).
 import Dexie from '../vendor/dexie.mjs';
+import {converterServicos, itensDeNomes, ITENS_PADRAO, CONFIGS_REMOVIDAS} from './migracao.js';
 
 export const db = new Dexie('eletricista');
+
 db.version(1).stores({
   contratantes: '++id, nome',
   veiculos: '++id',
@@ -8,52 +11,40 @@ db.version(1).stores({
   config: 'chave'
 });
 
+// Versão 2: gastos avulsos (carro e ferramenta) e catálogo de itens com tipo.
+db.version(2).stores({
+  gastos: '++id, data, tipo',
+  itens: '++id, tipo'
+}).upgrade(async tx => {
+  const [servicos, veiculos, nomes] = await Promise.all([
+    tx.table('servicos').toArray(), tx.table('veiculos').toArray(), tx.table('config').get('itens')
+  ]);
+  const convertido = converterServicos(servicos, veiculos);
+  await tx.table('servicos').bulkPut(convertido.servicos);
+  await tx.table('gastos').bulkAdd(convertido.gastos);
+  await tx.table('itens').bulkAdd(itensDeNomes((nomes && nomes.valor) || ITENS_PADRAO.map(i => i.nome)));
+  await tx.table('config').bulkDelete(['itens', ...CONFIGS_REMOVIDAS]);
+  await tx.table('config').put({chave: 'itensIniciados', valor: true});
+});
+
+// Versão 3: o carro e o consumo não são mais usados.
+db.version(3).stores({veiculos: null});
+
 export async function lerConfig(chave, padrao) {
-  const r = await db.config.get(chave);
-  return r ? r.valor : padrao;
+  const registro = await db.config.get(chave);
+  return registro ? registro.valor : padrao;
 }
 export const gravarConfig = (chave, valor) => db.config.put({chave, valor});
 
-// Primeira vez que o app abre: cria o mínimo para já poder usar.
+// Primeira vez que o app abre: cria o catálogo de itens para já poder usar.
 export async function iniciar() {
-  if (await db.veiculos.count() === 0) {
-    const id = await db.veiculos.add({nome: 'Meu carro', consumo: 10});
-    await gravarConfig('veiculoAtivo', id);
-  }
-  if (await lerConfig('precoGasolina') === undefined) await gravarConfig('precoGasolina', 600);
-  if (await lerConfig('itens') === undefined) {
-    await gravarConfig('itens', ['Placa solar', 'Inversor', 'Split 12.000 BTU', 'Limpeza']);
+  if (!await lerConfig('itensIniciados', false)) {
+    if (await db.itens.count() === 0) await db.itens.bulkAdd(ITENS_PADRAO);
+    await gravarConfig('itensIniciados', true);
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 }
 
-export async function veiculosPorId() {
-  return new Map((await db.veiculos.toArray()).map(v => [v.id, v]));
-}
-
-// Quantos dias faz do último backup. null = nunca fez.
-export async function diasDesdeBackup() {
-  const ultimo = await lerConfig('ultimoBackup', null);
-  return ultimo ? Math.floor((Date.now() - new Date(ultimo)) / 864e5) : null;
-}
-
-export async function exportarTudo() {
-  return {
-    app: 'meus-servicos', versao: 1, geradoEm: new Date().toISOString(),
-    contratantes: await db.contratantes.toArray(),
-    veiculos: await db.veiculos.toArray(),
-    servicos: await db.servicos.toArray(),
-    config: await db.config.toArray()
-  };
-}
-
-export async function importarTudo(dados) {
-  if (!dados || dados.app !== 'meus-servicos' || !Array.isArray(dados.servicos)) throw new Error('Esse arquivo não é um backup deste app.');
-  await db.transaction('rw', db.contratantes, db.veiculos, db.servicos, db.config, async () => {
-    await Promise.all([db.contratantes.clear(), db.veiculos.clear(), db.servicos.clear(), db.config.clear()]);
-    await db.contratantes.bulkAdd(dados.contratantes || []);
-    await db.veiculos.bulkAdd(dados.veiculos || []);
-    await db.servicos.bulkAdd(dados.servicos || []);
-    await db.config.bulkAdd(dados.config || []);
-  });
+export async function nomesContratantes() {
+  return new Map((await db.contratantes.toArray()).map(c => [c.id, c.nome]));
 }
