@@ -1,5 +1,5 @@
 // Guarda os arquivos do app para funcionar sem internet.
-const VERSAO = 'v6';
+const VERSAO = 'v7';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -47,10 +47,14 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  // Responde com o que está guardado (rápido, funciona offline) e atualiza o guardado em segundo plano.
+  // Tenta a internet primeiro (sempre a versão mais nova); sem internet, usa o que está guardado.
   e.respondWith(caches.open(VERSAO).then(async c => {
-    const guardado = await c.match(e.request);
-    const rede = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => guardado);
-    return guardado || rede;
+    try {
+      const resposta = await fetch(e.request, {cache: 'no-cache'});
+      if (resposta.ok) c.put(e.request, resposta.clone());
+      return resposta;
+    } catch {
+      return (await c.match(e.request)) || Response.error();
+    }
   }));
 });

@@ -48,4 +48,9 @@ iniciar().then(mostrarTela).catch(erro => {
   tela.innerHTML = `<p class="vazio">Não consegui abrir o banco de dados do celular.<br>${esc(erro.message)}</p>`;
 });
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Quando uma versão nova do app assume, recarrega uma vez para já mostrar a tela atualizada.
+if ('serviceWorker' in navigator) {
+  const tinhaControle = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinhaControle) location.reload(); });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
