@@ -4,7 +4,7 @@
 //   bruto        = valor cobrado + ganho por km
 //   lucro        = bruto − gasto extra − ajudante
 //
-// Carro e ferramenta não pertencem ao serviço: são gastos avulsos (ver resumos.js).
+// Carro, ferramenta e combustível não pertencem ao serviço: são gastos avulsos (ver resumos.js).
 
 // Os gastos que ficam dentro do serviço: [chave no banco, nome na tela].
 export const GASTOS_DO_SERVICO = [['extra', 'Gasto extra'], ['ajudante', 'Ajudante']];
@@ -14,7 +14,7 @@ export function calcular(servico) {
   const gastos = servico.gastos || {};
   const outros = GASTOS_DO_SERVICO.reduce((total, [chave]) => total + (gastos[chave] || 0), 0);
   const bruto = (servico.valorCobrado || 0) + ganhoKm;
-  return {ganhoKm, outros, bruto, lucro: bruto - outros};
+  return {ganhoKm, extra: gastos.extra || 0, ajudante: gastos.ajudante || 0, outros, bruto, lucro: bruto - outros};
 }
 
 // Quanto o contratante deve pagar por este serviço.

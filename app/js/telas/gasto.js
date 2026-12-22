@@ -1,14 +1,14 @@
 // Tela de "Novo gasto" e de "Editar gasto": é o mesmo formulário.
 import {db} from '../db.js';
 import {esc, hoje, mesDe, lerDinheiro, centavosParaCampo} from '../fmt.js';
-import {icone} from '../icones.js';
+import {icone, ICONE_GASTO} from '../icones.js';
 import {topoComVoltar, card, campo, campoDinheiro, botao} from '../componentes.js';
 import {tela, $, $$, estado, ir, avisar, TIPOS_GASTO} from '../ui.js';
 
 const seletorDeTipo = atual => `<div class="campo"><span class="rotulo">Tipo de gasto</span>
   <div class="tipos-gasto">${Object.entries(TIPOS_GASTO).map(([tipo, nome]) =>
     `<button type="button" class="tipo-gasto" data-tipo="${tipo}" aria-pressed="${tipo === atual}">
-      <span class="bolinha">${icone(tipo === 'carro' ? 'car' : 'tool', 24, 2.2)}</span>${nome}</button>`).join('')}</div></div>`;
+      <span class="bolinha">${icone(ICONE_GASTO[tipo], 24, 2.2)}</span>${nome}</button>`).join('')}</div></div>`;
 
 export async function gasto(id) {
   const edit = id ? await db.gastos.get(+id) : null;

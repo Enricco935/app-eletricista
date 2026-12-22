@@ -1,6 +1,6 @@
 // Pedaços de HTML que várias telas usam. Cada função devolve um texto HTML.
 import {esc, brl, diaMes, nomeMes} from './fmt.js';
-import {icone} from './icones.js';
+import {icone, ICONE_GASTO} from './icones.js';
 
 /* ---------- Estrutura ---------- */
 
@@ -98,7 +98,7 @@ export function linhaServico(servico, contratantes, lucro) {
 export function linhaGasto(gasto, TIPOS) {
   const {dia, mes} = diaMes(gasto.data);
   return `<a class="item-lista" href="#/gasto/${gasto.id}">
-    <div class="icone-gasto ${gasto.tipo}">${icone(gasto.tipo === 'carro' ? 'car' : 'tool', 22, 2.2)}</div>
+    <div class="icone-gasto ${gasto.tipo}">${icone(ICONE_GASTO[gasto.tipo] || 'tool', 22, 2.2)}</div>
     <div class="corpo"><div class="titulo">${esc(gasto.descricao)}</div><div class="sub">${dia} ${mes} · ${TIPOS[gasto.tipo]}</div></div>
     <div class="valor">${brl(-gasto.valor)}</div></a>`;
 }

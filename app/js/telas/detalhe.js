@@ -22,7 +22,7 @@ const cartaoItens = itens => card('Itens instalados',
 function cartaoResultado(s) {
   const r = calcular(s);
   return card('Resultado deste serviço', `
-    ${linha('Valor cobrado', brl(s.valorCobrado))}${linha('Ganho por km', brl(r.ganhoKm))}${linha('Outros gastos', brl(-r.outros))}
+    ${linha('Valor cobrado', brl(s.valorCobrado))}${linha('Ganho por km', brl(r.ganhoKm))}${linha('Gasto extra', brl(-r.extra))}${linha('Ajudante', brl(-r.ajudante))}
     <div class="linha separada">${'<span class="mudo">Bruto</span>'}<b>${brl(r.bruto)}</b></div>
     <div class="linha"><span class="mudo">Lucro</span><span class="lucro">${brl(r.lucro)}</span></div>`, 'grande');
 }

@@ -11,7 +11,7 @@ db.version(1).stores({
   config: 'chave'
 });
 
-// Versão 2: gastos avulsos (carro e ferramenta) e catálogo de itens com tipo.
+// Versão 2: gastos avulsos (carro, ferramenta e combustível) e catálogo de itens com tipo.
 db.version(2).stores({
   gastos: '++id, data, tipo',
   itens: '++id, tipo'

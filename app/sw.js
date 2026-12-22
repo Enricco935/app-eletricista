@@ -1,5 +1,5 @@
 // Guarda os arquivos do app para funcionar sem internet.
-const VERSAO = 'v5';
+const VERSAO = 'v6';
 const ARQUIVOS = [
   './',
   './index.html',

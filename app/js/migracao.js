@@ -1,7 +1,7 @@
 // Traz para o formato atual os dados guardados pelas versões antigas do app.
 //
 // Antes: carro, ferramenta e combustível eram gastos de dentro de cada serviço.
-// Agora: carro e ferramenta são gastos avulsos (tabela "gastos"). Para o lucro de cada mês
+// Agora: carro, ferramenta e combustível são gastos avulsos (tabela "gastos"). Para o lucro de cada mês
 // continuar o mesmo, o que estava dentro dos serviços antigos vira um gasto avulso na data do serviço.
 
 export const ITENS_PADRAO = [
@@ -30,9 +30,10 @@ export function converterServicos(servicos, veiculos) {
     const combustivel = consumo ? Math.round(((servico.km || 0) / consumo) * (precoGasolina || 0)) : 0;
     const descricao = `${servico.nomeServico} (migrado)`;
     const ferramenta = antigos.ferramenta || 0;
-    const carro = (antigos.carro || 0) + combustivel;
+    const carro = antigos.carro || 0;
     if (ferramenta > 0) gastos.push({data: servico.data, tipo: 'ferramenta', valor: ferramenta, descricao});
     if (carro > 0) gastos.push({data: servico.data, tipo: 'carro', valor: carro, descricao});
+    if (combustivel > 0) gastos.push({data: servico.data, tipo: 'combustivel', valor: combustivel, descricao});
     return {...resto, gastos: {extra: antigos.extra || 0, ajudante: antigos.ajudante || 0}};
   });
   return {servicos: convertidos, gastos};

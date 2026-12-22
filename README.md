@@ -21,14 +21,14 @@ Um **PWA** (app instalável pelo navegador) gratuito, que funciona offline e gua
 
 O protótipo visual fica no canvas do Claude (não está neste repositório). O app segue esse protótipo, com estilo de banco digital (azul-marinho e âmbar).
 
-Abas da barra de baixo: **Início**, **Serviços**, **Gastos**, **Relatório** e **Ajustes**. Telas sem aba: novo/editar serviço, detalhe, novo/editar gasto, contratantes, itens dos serviços.
+Abas da barra de baixo: **Início**, **Serviços**, **Gastos**, **Relatório** e **Ajustes**. Os relatórios (ano e mês) mostram também os itens instalados no período. Telas sem aba: novo/editar serviço, detalhe, novo/editar gasto, contratantes, itens dos serviços.
 
 ## Como o lucro é calculado
 
 - **Ganho por km** = valor recebido por km × km rodado (definido em cada serviço). O km não entra como gasolina.
 - **Bruto do serviço** = valor cobrado + ganho por km.
-- **Lucro do serviço** = bruto − gasto extra − ajudante.
-- **Carro** e **Ferramenta** são gastos avulsos (data, tipo, valor, descrição), sem ligação com serviço.
+- **Lucro do serviço** = bruto − gasto extra − ajudante (os dois aparecem separados, para saber quanto pagar ao ajudante em cada serviço).
+- **Carro**, **Combustível** e **Ferramenta** são gastos avulsos (data, tipo, valor, descrição), sem ligação com serviço.
 - **Lucro do mês/ano** = soma do lucro dos serviços − gastos avulsos.
 
 ## Estrutura do código
@@ -64,7 +64,7 @@ app/
 
 ## Modelo de dados
 
-Coleções: **contratantes**, **serviços**, **gastos** (avulsos), **itens** (catálogo) e **config**. Itens instalados e os gastos do serviço (extra, ajudante) ficam dentro do serviço. Lucro, bruto e totais nunca são gravados: são calculados. Dados da versão anterior (ferramenta, carro e combustível por serviço) viram gastos avulsos na data do serviço, sem mudar o lucro do mês.
+Coleções: **contratantes**, **serviços**, **gastos** (avulsos), **itens** (catálogo) e **config**. Itens instalados e os gastos do serviço (extra, ajudante) ficam dentro do serviço. Lucro, bruto e totais nunca são gravados: são calculados. Dados da versão anterior (ferramenta, carro e combustível por serviço) viram gastos avulsos, cada um no seu tipo, na data do serviço, sem mudar o lucro do mês.
 
 ## Decisões
 

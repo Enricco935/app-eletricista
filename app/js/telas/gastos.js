@@ -1,13 +1,16 @@
-// Gastos avulsos (carro e ferramenta): não pertencem a nenhum serviço e descontam do lucro do mês.
+// Gastos avulsos (carro, ferramenta e combustível): não pertencem a nenhum serviço e descontam do lucro do mês.
 import {db} from '../db.js';
 import {totaisDeGastos} from '../resumos.js';
 import {brl, mudarMes} from '../fmt.js';
-import {icone} from '../icones.js';
+import {icone, ICONE_GASTO} from '../icones.js';
 import {botaoRedondo, seletorMes, rotuloMes, fichas, card, lista, linhaGasto} from '../componentes.js';
 import {tela, $$, estado, TIPOS_GASTO} from '../ui.js';
 
+// Ordem de exibição nesta tela (no formulário a ordem é a de TIPOS_GASTO).
+const ORDEM = ['carro', 'combustivel', 'ferramenta'];
+
 const ficha = (tipo, total) => `<div class="total-ficha">
-  <span class="icone-gasto ${tipo}">${icone(tipo === 'carro' ? 'car' : 'tool', 20, 2.2)}</span>
+  <span class="icone-gasto ${tipo}">${icone(ICONE_GASTO[tipo], 20, 2.2)}</span>
   <div><small>${TIPOS_GASTO[tipo]}</small><b>${brl(total)}</b></div></div>`;
 
 export async function gastos(mesDaRota) {
@@ -20,8 +23,8 @@ export async function gastos(mesDaRota) {
 
   tela.innerHTML = `
     <div class="barra-mes">${seletorMes(rotuloMes(estado.mes))}${botaoRedondo('#/novo-gasto', 'Novo gasto')}</div>
-    <div class="totais">${ficha('carro', totais.carro)}${ficha('ferramenta', totais.ferramenta)}</div>
-    ${fichas([['todos', 'Todos', doMes.length], ...Object.entries(TIPOS_GASTO).map(([tipo, nome]) => [tipo, nome, doMes.filter(g => g.tipo === tipo).length])], filtro, 'tipo')}
+    <div class="totais">${ORDEM.map(tipo => ficha(tipo, totais[tipo])).join('')}</div>
+    ${fichas([['todos', 'Todos', doMes.length], ...ORDEM.map(tipo => [tipo, TIPOS_GASTO[tipo], doMes.filter(g => g.tipo === tipo).length])], filtro, 'tipo')}
     ${visiveis.length
       ? card('', lista(visiveis.map(g => linhaGasto(g, TIPOS_GASTO))), 'sem-espaco')
       : '<p class="vazio">Nenhum gasto neste mês.</p>'}`;

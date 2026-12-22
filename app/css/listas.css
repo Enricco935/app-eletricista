@@ -99,6 +99,11 @@
   color: var(--pend);
 }
 
+.icone-gasto.combustivel {
+  background: var(--pago-bg);
+  color: var(--pago);
+}
+
 .secao {
   display: flex;
   align-items: center;
@@ -233,18 +238,19 @@
   font-weight: 700;
 }
 
-/* Fichas de totais (Carro / Ferramenta) */
+/* Fichas de totais (Carro / Ferramenta / Combustível) */
 .totais {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
 .total-ficha {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px;
+  padding: 14px;
   border-radius: 24px;
   background: #fff;
   box-shadow: var(--sombra);
@@ -264,9 +270,9 @@
 
 .total-ficha b {
   display: block;
-  font-size: 21px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: -.4px;
+  letter-spacing: -.3px;
   margin-top: 2px;
 }
 

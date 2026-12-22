@@ -1,13 +1,15 @@
 // Relatórios: lucro do ano mês a mês e o detalhe de um mês. Os números vêm de resumos.js.
 import {resumirAno} from '../resumos.js';
-import {brl, mudarMes, hoje} from '../fmt.js';
+import {esc, brl, mudarMes, hoje} from '../fmt.js';
 import {icone} from '../icones.js';
 import {card, hero, duasCaixas, linha, barra, percentual, seletorMes, rotuloMes} from '../componentes.js';
 import {tela, TIPOS_SERVICO} from '../ui.js';
 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 const ALTURA_GRAFICO = 130;
-const COR = {ferramenta: '#F5B301', carro: '#14213D', extras: '#AEB6C9', solar: '#F5B301', ar: '#14213D', outro: '#AEB6C9'};
+const COR = {ferramenta: '#F5B301', carro: '#14213D', combustivel: '#3A5BA9', ajudante: '#7C88A8', extras: '#AEB6C9', solar: '#F5B301', ar: '#14213D', outro: '#AEB6C9'};
+// Cartões coloridos dos itens instalados, na ordem em que aparecem (do mais instalado para o menos).
+const CORES_ITEM = ['amarelo', 'azul', 'verde', 'cinza'];
 const dois = n => String(n).padStart(2, '0');
 const emMil = centavos => (centavos / 100000).toFixed(1).replace('.', ',');
 const temMovimento = m => m.qtd > 0 || m.nGastos > 0;
@@ -30,10 +32,23 @@ function cartaoPorTipo(m, textoDica) {
   }).join(''), 'grande');
 }
 
+const GASTOS_DO_RELATORIO = [['Ferramenta', 'ferramenta'], ['Carro', 'carro'], ['Combustível', 'combustivel'], ['Ajudante', 'ajudante'], ['Extras', 'extras']];
+
 function cartaoGastos(nome, m, dicaPor = () => '') {
-  const maximo = Math.max(m.ferramenta, m.carro, m.extras);
-  const itens = [['Ferramenta', m.ferramenta, 'ferramenta'], ['Carro', m.carro, 'carro'], ['Ajudante e extras', m.extras, 'extras']];
-  return card(nome, itens.map(([rotulo, valor, cor]) => barra(rotulo, valor, percentual(valor, maximo), COR[cor], dicaPor(valor))).join(''), 'grande');
+  const maximo = Math.max(...GASTOS_DO_RELATORIO.map(([, chave]) => m[chave]));
+  return card(nome, GASTOS_DO_RELATORIO.map(([rotulo, chave]) =>
+    barra(rotulo, m[chave], percentual(m[chave], maximo), COR[chave], dicaPor(m[chave]))).join(''), 'grande');
+}
+
+const totalDeGastos = m => GASTOS_DO_RELATORIO.reduce((soma, [, chave]) => soma + m[chave], 0);
+
+function cartaoItens(titulo, m) {
+  const itens = Object.entries(m.itens).filter(([, qtd]) => qtd > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (!itens.length) return '';
+  const total = itens.reduce((soma, [, qtd]) => soma + qtd, 0);
+  return `<section class="card grande"><div class="cabeca-itens"><h2>${titulo}</h2><span>${total} no total</span></div>
+    <div class="grade-itens">${itens.map(([nome, qtd], i) =>
+      `<div class="ficha-item ${CORES_ITEM[i % CORES_ITEM.length]}"><b>${qtd}</b><span>${esc(nome)}</span></div>`).join('')}</div></section>`;
 }
 
 // Em anos passados o mês em destaque é o último com movimento; no ano atual, o mês atual.
@@ -81,6 +96,7 @@ export async function relatorioAno(parametro) {
       ${duasCaixas(['Média por mês', brl(a.media)], ['Cobrado no ano', brl(a.total.cobrado)])}`) +
     graficoDeBarras(a) +
     cartaoPorTipo(a.total, 'do lucro dos serviços') +
+    cartaoItens('Itens instalados no ano', a.total) +
     cartaoGastos('Gastos no ano', a.total, porMes);
 }
 
@@ -94,11 +110,12 @@ export async function relatorioMes(parametro) {
   if (!temMovimento(m)) { tela.innerHTML = topo + '<p class="vazio">Nada registrado neste mês.</p>'; return; }
 
   const diferenca = m.lucro - a.media;
-  const gastos = m.ferramenta + m.carro + m.extras;
+  const gastos = totalDeGastos(m);
   tela.innerHTML = topo +
     hero(`<div class="rotulo">Lucro de ${rotuloMes(chave).split(' ')[0].toLowerCase()}</div><div class="numero">${brl(m.lucro)}</div>
       ${duasCaixas(['Média do ano', brl(a.media)], [diferenca >= 0 ? 'Acima da média' : 'Abaixo da média', (diferenca >= 0 ? '+ ' : '− ') + brl(Math.abs(diferenca))], true)}`) +
     cartaoPorTipo(m, 'do lucro dos serviços') +
+    cartaoItens('Itens instalados no mês', m) +
     cartaoGastos('Gastos do mês', m) +
     card('Resultado do mês', `
       ${linha('Valor cobrado', brl(m.cobrado))}${linha('Ganho por km', brl(m.ganhoKm))}${linha('Gastos', brl(-gastos))}

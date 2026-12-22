@@ -213,7 +213,7 @@ textarea {
 /* Escolha entre Carro e Ferramenta */
 .tipos-gasto {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
 .tipo-gasto {
@@ -226,7 +226,7 @@ textarea {
   border: 0;
   border-radius: 22px;
   background: var(--fundo);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -249,6 +249,11 @@ textarea {
 .tipo-gasto[data-tipo="ferramenta"] .bolinha {
   background: var(--pend-bg);
   color: var(--pend);
+}
+
+.tipo-gasto[data-tipo="combustivel"] .bolinha {
+  background: var(--pago-bg);
+  color: var(--pago);
 }
 
 .busca {

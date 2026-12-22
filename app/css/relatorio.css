@@ -91,3 +91,69 @@
   font-weight: 600;
   color: var(--mudo);
 }
+
+/* Itens instalados (um cartão colorido por item) */
+.cabeca-itens {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cabeca-itens h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.cabeca-itens span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mudo);
+}
+
+.grade-itens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ficha-item {
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--fundo);
+}
+
+.ficha-item b {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+  line-height: 1;
+}
+
+.ficha-item span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ficha-item.amarelo {
+  background: var(--pend-bg);
+}
+
+.ficha-item.amarelo b {
+  color: var(--pend);
+}
+
+.ficha-item.azul {
+  background: #E7EAF3;
+}
+
+.ficha-item.verde {
+  background: var(--pago-bg);
+}
+
+.ficha-item.verde b {
+  color: var(--pago);
+}

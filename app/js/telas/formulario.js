@@ -57,7 +57,7 @@ function ligarResultado() {
   const atualizar = () => {
     const valores = lerValores(), r = calcular(valores);
     $('#res').innerHTML = `
-      ${linha('Valor cobrado', brl(valores.valorCobrado))}${linha('Ganho por km', brl(r.ganhoKm))}${linha('Outros gastos', brl(-r.outros))}
+      ${linha('Valor cobrado', brl(valores.valorCobrado))}${linha('Ganho por km', brl(r.ganhoKm))}${linha('Gasto extra', brl(-r.extra))}${linha('Ajudante', brl(-r.ajudante))}
       <div class="divisor"></div>${linha('Bruto', brl(r.bruto))}
       <div class="linha"><span>Lucro</span><span class="lucro-final">${brl(r.lucro)}</span></div>`;
   };

@@ -26,7 +26,7 @@ function cartaoLucro(mes, resumoAno) {
 
 const ATALHOS = [
   ['plus', 'Novo serviço', '#/novo', true], ['wallet', 'Novo gasto', '#/novo-gasto'],
-  ['chart', 'Relatório', '#/relatorio'], ['people', 'Contratantes', '#/contratantes']
+  ['people', 'Contratantes', '#/contratantes']
 ];
 
 const atalhos = () => `<div class="atalhos">${ATALHOS.map(([ic, nome, href, destaque]) =>

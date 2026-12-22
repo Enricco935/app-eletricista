@@ -1,36 +1,48 @@
 // Totais para as telas: lucro do mês e do ano, gastos, média e lucro por tipo de serviço.
 //
-//   lucro do mês = lucro dos serviços do mês − gastos avulsos (carro e ferramenta) do mês
+//   lucro do mês = lucro dos serviços do mês − gastos avulsos (carro, ferramenta e combustível) do mês
 import {db} from './db.js';
 import {calcular} from './calc.js';
 
 const TIPOS_DE_SERVICO = ['solar', 'ar', 'outro'];
+const TIPOS_DE_GASTO = ['ferramenta', 'carro', 'combustivel'];
 
 const mesVazio = () => ({
   qtd: 0, nGastos: 0, cobrado: 0, ganhoKm: 0, lucroServicos: 0, lucro: 0,
-  ferramenta: 0, carro: 0, extras: 0,
-  porTipo: Object.fromEntries(TIPOS_DE_SERVICO.map(tipo => [tipo, 0]))
+  ferramenta: 0, carro: 0, combustivel: 0, ajudante: 0, extras: 0,
+  porTipo: Object.fromEntries(TIPOS_DE_SERVICO.map(tipo => [tipo, 0])),
+  itens: {} // quantidade instalada de cada item: {'Placa solar': 42, ...}
 });
 
+// Os campos de dinheiro que simplesmente se somam de um mês para o outro.
+const CAMPOS_SOMADOS = ['qtd', 'nGastos', 'cobrado', 'ganhoKm', 'lucroServicos', 'lucro', 'ferramenta', 'carro', 'combustivel', 'ajudante', 'extras'];
+
+function somarItens(destino, itens) {
+  for (const [nome, qtd] of Object.entries(itens)) destino[nome] = (destino[nome] || 0) + qtd;
+}
+
 function somarServico(mes, servico) {
-  const {ganhoKm, outros, lucro} = calcular(servico);
+  const {ganhoKm, extra, ajudante, lucro} = calcular(servico);
   mes.qtd++;
   mes.cobrado += servico.valorCobrado || 0;
   mes.ganhoKm += ganhoKm;
-  mes.extras += outros;
+  mes.extras += extra;
+  mes.ajudante += ajudante;
   mes.lucroServicos += lucro;
   mes.porTipo[servico.tipo] = (mes.porTipo[servico.tipo] || 0) + lucro;
+  somarItens(mes.itens, Object.fromEntries((servico.itens || []).map(i => [i.nome, i.qtd || 0])));
 }
 
 function somarGasto(mes, gasto) {
   mes.nGastos++;
-  mes[gasto.tipo === 'carro' ? 'carro' : 'ferramenta'] += gasto.valor || 0;
+  if (TIPOS_DE_GASTO.includes(gasto.tipo)) mes[gasto.tipo] += gasto.valor || 0;
 }
 
 function somarMeses(meses) {
   const total = mesVazio();
   for (const m of meses) {
-    for (const chave of ['qtd', 'nGastos', 'cobrado', 'ganhoKm', 'lucroServicos', 'lucro', 'ferramenta', 'carro', 'extras']) total[chave] += m[chave];
+    for (const chave of CAMPOS_SOMADOS) total[chave] += m[chave];
+    somarItens(total.itens, m.itens);
     for (const tipo of Object.keys(m.porTipo)) total.porTipo[tipo] = (total.porTipo[tipo] || 0) + m.porTipo[tipo];
   }
   return total;
@@ -57,7 +69,7 @@ export async function resumirAno(ano) {
   const meses = Array.from({length: 12}, mesVazio);
   for (const s of servicos) somarServico(meses[+s.data.slice(5, 7) - 1], s);
   for (const g of gastos) somarGasto(meses[+g.data.slice(5, 7) - 1], g);
-  for (const m of meses) m.lucro = m.lucroServicos - m.ferramenta - m.carro;
+  for (const m of meses) m.lucro = m.lucroServicos - m.ferramenta - m.carro - m.combustivel;
 
   const total = somarMeses(meses);
   const periodo = periodoDaMedia(meses, ano);
@@ -68,9 +80,9 @@ export async function resumirAno(ano) {
   };
 }
 
-// Total de cada tipo de gasto avulso num mês ("2026-12").
+// Total de cada tipo de gasto avulso de uma lista de gastos.
 export function totaisDeGastos(gastos) {
-  const totais = {carro: 0, ferramenta: 0};
+  const totais = {carro: 0, ferramenta: 0, combustivel: 0};
   for (const g of gastos) totais[g.tipo] += g.valor || 0;
   return totais;
 }
