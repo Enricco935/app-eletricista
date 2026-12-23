@@ -5,14 +5,14 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--mudo);
-  margin: 0 0 6px 4px;
+  margin: 0 0 5px 4px;
 }
 
 .campo .com-acao {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   padding-right: 4px;
 }
 
@@ -24,20 +24,20 @@
   border: 0;
   background: none;
   padding: 0;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--link);
 }
 
 input, select, textarea {
   width: 100%;
-  height: 56px;
-  padding: 0 16px;
-  font-size: 17px;
+  height: 50px;
+  padding: 0 14px;
+  font-size: 15px;
   color: var(--tinta);
   background: var(--fundo);
   border: 0;
-  border-radius: 16px;
+  border-radius: 14px;
 }
 
 input::placeholder, textarea::placeholder {
@@ -52,9 +52,9 @@ input[type="date"] {
 }
 
 textarea {
-  height: 96px;
-  padding: 14px 16px;
-  font-size: 16px;
+  height: 86px;
+  padding: 13px 14px;
+  font-size: 14px;
   line-height: 1.4;
   resize: none;
 }
@@ -65,12 +65,12 @@ textarea {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 56px;
-  padding: 0 16px;
+  height: 50px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--fundo);
-  font-size: 17px;
+  font-size: 15px;
   text-align: left;
 }
 
@@ -87,7 +87,7 @@ textarea {
 .campo-select select {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 48px;
+  padding-right: 43px;
 }
 
 .campo-select .icone {
@@ -98,7 +98,7 @@ textarea {
 
 .grade {
   display: flex;
-  gap: 12px;
+  gap: 11px;
 }
 
 .grade > * {
@@ -111,15 +111,15 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  height: 60px;
-  padding: 8px 8px 8px 16px;
-  border-radius: 20px;
+  gap: 7px;
+  height: 54px;
+  padding: 7px 7px 7px 14px;
+  border-radius: 18px;
   background: var(--fundo);
 }
 
 .passo .nome {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   min-width: 0;
 }
@@ -127,17 +127,17 @@ textarea {
 .passo .contador {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .passo button {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: #fff;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
   box-shadow: var(--sombra);
 }
@@ -148,9 +148,9 @@ textarea {
 }
 
 .passo output {
-  min-width: 34px;
+  min-width: 30px;
   text-align: center;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -159,32 +159,32 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 68px;
-  padding: 14px 18px;
-  border-radius: 24px;
+  gap: 11px;
+  min-height: 62px;
+  padding: 13px 16px;
+  border-radius: 22px;
   background: #fff;
   box-shadow: var(--sombra);
 }
 
 .chave-linha b {
   display: block;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .chave-linha .dica {
-  font-size: 13px;
+  font-size: 12px;
   margin-top: 2px;
 }
 
 .chave {
   position: relative;
   flex-shrink: 0;
-  width: 56px;
-  height: 34px;
+  width: 50px;
+  height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 17px;
+  border-radius: 15px;
   background: var(--controle);
   transition: background .15s;
 }
@@ -194,8 +194,8 @@ textarea {
   position: absolute;
   left: 3px;
   top: 3px;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 2px 6px rgba(20, 33, 61, .25);
@@ -213,7 +213,7 @@ textarea {
 /* Escolha entre Carro e Ferramenta */
 .tipos-gasto {
   display: flex;
-  gap: 8px;
+  gap: 7px;
 }
 
 .tipo-gasto {
@@ -221,12 +221,12 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 18px 8px;
+  gap: 9px;
+  padding: 16px 7px;
   border: 0;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--fundo);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -237,8 +237,8 @@ textarea {
 }
 
 .tipo-gasto .bolinha {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -268,10 +268,10 @@ textarea {
 }
 
 .busca input {
-  height: 54px;
-  padding-left: 52px;
-  border-radius: 27px;
+  height: 48px;
+  padding-left: 47px;
+  border-radius: 24px;
   background: #fff;
-  font-size: 16px;
+  font-size: 14px;
   box-shadow: var(--sombra);
 }

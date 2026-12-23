@@ -8,16 +8,16 @@ import {tela, $, TIPOS_SERVICO, ir, avisar} from '../ui.js';
 function cartaoPagamento(s, contratante) {
   const quem = esc(contratante ? contratante.nome : 'O cliente');
   return hero(`
-    <div class="hero-topo"><div><b style="font-size:15px">${esc(s.nomeServico)}</b>
+    <div class="hero-topo"><div><b style="font-size:14px">${esc(s.nomeServico)}</b>
       <div class="rotulo" style="font-size:12px;margin-top:2px">${dataBR(s.data)} · ${esc(TIPOS_SERVICO[s.tipo] || '')}</div></div>
       <span class="selo ${s.pago ? 'pago' : 'pend'}">${s.pago ? 'Pago' : 'Pendente'}</span></div>
-    <div><div class="rotulo" style="font-size:13px">${quem} ${s.pago ? 'já pagou' : 'ainda não pagou'}</div>
+    <div><div class="rotulo" style="font-size:12px">${quem} ${s.pago ? 'já pagou' : 'ainda não pagou'}</div>
       <div class="numero" style="margin-top:4px">${brl(valorTotal(s))}</div></div>
     ${botao({texto: s.pago ? 'Marcar como pendente' : 'Marcar como pago', tipo: s.pago ? 'branco' : 'ambar', id: 'pagar', icon: s.pago ? '' : 'check', tamanho: 'm52'})}`);
 }
 
 const cartaoItens = itens => card('Itens instalados',
-  `<div style="display:flex;flex-direction:column;gap:10px">${itens.map(i => `<div class="item-instalado"><span>${esc(i.nome)}</span><output>${i.qtd}</output></div>`).join('')}</div>`);
+  `<div style="display:flex;flex-direction:column;gap:9px">${itens.map(i => `<div class="item-instalado"><span>${esc(i.nome)}</span><output>${i.qtd}</output></div>`).join('')}</div>`);
 
 function cartaoResultado(s) {
   const r = calcular(s);

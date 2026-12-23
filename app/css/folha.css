@@ -12,15 +12,15 @@
 }
 
 .folha {
-  width: min(100% - 20px, 500px);
+  width: min(100% - 12px, 500px);
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
-  margin-bottom: calc(10px + env(safe-area-inset-bottom));
-  padding: 10px 18px 18px;
+  margin-bottom: calc(8px + env(safe-area-inset-bottom));
+  padding: 9px 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border-radius: 32px;
+  gap: 9px;
+  border-radius: 29px;
   background: #fff;
   box-shadow: 0 -8px 40px rgba(20, 33, 61, .3);
   animation: subir .2s ease-out;
@@ -28,7 +28,7 @@
 
 .folha .puxador {
   align-self: center;
-  width: 40px;
+  width: 36px;
   height: 5px;
   border-radius: 3px;
   background: var(--controle);
@@ -42,13 +42,13 @@
 }
 
 .folha-topo h2 {
-  font-size: 20px;
+  font-size: 18px;
   letter-spacing: -.3px;
 }
 
 .folha-topo button {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -60,7 +60,7 @@
 
 .folha .subtitulo-grupo {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mudo);
 }
@@ -70,12 +70,12 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 56px;
-  padding: 0 18px;
+  min-height: 50px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--fundo);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   text-align: left;
 }
@@ -83,13 +83,13 @@
 .opcao small {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--mudo);
 }
 
 .opcao.sub {
-  min-height: 60px;
+  min-height: 54px;
 }
 
 .opcao[aria-checked="true"] {

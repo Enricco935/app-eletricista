@@ -5,29 +5,29 @@
 }
 
 .barra-info .linha span {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .barra-info .linha b {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .trilho {
-  height: 12px;
-  margin-top: 8px;
-  border-radius: 6px;
+  height: 11px;
+  margin-top: 7px;
+  border-radius: 5px;
   background: var(--fundo);
 }
 
 .trilho > div {
-  height: 12px;
-  border-radius: 6px;
+  height: 11px;
+  border-radius: 5px;
 }
 
 .barra-info .dica {
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
 .grafico {
@@ -46,15 +46,15 @@
 }
 
 .grafico .rot {
-  height: 16px;
+  height: 14px;
   margin-bottom: 4px;
   font-size: 11px;
   font-weight: 700;
 }
 
 .grafico .b {
-  width: 16px;
-  border-radius: 8px;
+  width: 14px;
+  border-radius: 7px;
   background: #CBD3E6;
 }
 
@@ -101,12 +101,12 @@
 
 .cabeca-itens h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 800;
 }
 
 .cabeca-itens span {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mudo);
 }
@@ -114,18 +114,18 @@
 .grade-itens {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 9px;
 }
 
 .ficha-item {
-  padding: 14px;
-  border-radius: 20px;
+  padding: 13px;
+  border-radius: 18px;
   background: var(--fundo);
 }
 
 .ficha-item b {
   display: block;
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 800;
   letter-spacing: -.8px;
   line-height: 1;
@@ -133,8 +133,8 @@
 
 .ficha-item span {
   display: block;
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: 5px;
+  font-size: 12px;
   font-weight: 600;
 }
 

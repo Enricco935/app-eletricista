@@ -6,7 +6,7 @@ import {card, hero, duasCaixas, linha, barra, percentual, seletorMes, rotuloMes}
 import {tela, TIPOS_SERVICO} from '../ui.js';
 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-const ALTURA_GRAFICO = 130;
+const ALTURA_GRAFICO = 118;
 const COR = {ferramenta: '#F5B301', carro: '#14213D', combustivel: '#3A5BA9', ajudante: '#7C88A8', extras: '#AEB6C9', solar: '#F5B301', ar: '#14213D', outro: '#AEB6C9'};
 // Cartões coloridos dos itens instalados, na ordem em que aparecem (do mais instalado para o menos).
 const CORES_ITEM = ['amarelo', 'azul', 'verde', 'cinza'];
@@ -120,5 +120,5 @@ export async function relatorioMes(parametro) {
     card('Resultado do mês', `
       ${linha('Valor cobrado', brl(m.cobrado))}${linha('Ganho por km', brl(m.ganhoKm))}${linha('Gastos', brl(-gastos))}
       <div class="linha separada"><span class="mudo">Lucro</span><span class="lucro">${brl(m.lucro)}</span></div>`, 'grande') +
-    `<a class="btn branco m52" href="#/servicos/${chave}" style="font-size:15px">Ver os serviços do mês${icone('right', 18, 2.4)}</a>`;
+    `<a class="btn branco m52" href="#/servicos/${chave}" style="font-size:14px">Ver os serviços do mês${icone('right', 18, 2.4)}</a>`;
 }

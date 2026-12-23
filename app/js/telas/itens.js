@@ -27,7 +27,7 @@ export async function itemForm(id) {
 
   tela.innerHTML = `
     ${topoComVoltar(edit ? 'Editar item' : 'Novo item', '#/itens')}
-    <form id="f" style="display:flex;flex-direction:column;gap:16px" novalidate>
+    <form id="f" style="display:flex;flex-direction:column;gap:14px" novalidate>
       ${card('', `${campo({id: 'nome', rotulo: 'Nome do item', valor: edit ? edit.nome : '', placeholder: 'Ex.: Placa solar 550W'})}
         ${campoEscolha({id: 'tipo', rotulo: 'Tipo', opcoes: Object.entries(GRUPOS_DE_ITENS), valor: edit ? edit.tipo : 'solar'})}`)}
       ${botao({texto: edit ? 'Salvar alterações' : 'Salvar item', tipo: 'ambar', enviar: true})}

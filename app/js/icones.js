@@ -25,8 +25,9 @@ const TRACOS = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
 };
 
+// Os tamanhos pedidos nas telas são multiplicados por 0,9 (visual compacto).
 export const icone = (nome, tamanho = 22, espessura = 2) =>
-  `<svg class="icone" width="${tamanho}" height="${tamanho}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${espessura}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRACOS[nome]}</svg>`;
+  `<svg class="icone" width="${Math.round(tamanho * 0.9)}" height="${Math.round(tamanho * 0.9)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${espessura}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRACOS[nome]}</svg>`;
 
 // Ícone de cada tipo de gasto avulso.
 export const ICONE_GASTO = {carro: 'car', ferramenta: 'tool', combustivel: 'fuel'};

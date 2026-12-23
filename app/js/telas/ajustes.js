@@ -49,7 +49,7 @@ function cartaoBackup(dias) {
     ${botao({texto: 'Salvar backup agora', tipo: 'ambar', id: 'bk', icon: 'download'})}
     ${botao({texto: 'Restaurar de um backup', id: 'rs'})}
     <input id="arq" type="file" accept="application/json,.json" hidden>
-    <div class="dica" style="text-align:center;font-size:13px">O backup é um arquivo. Mande para o WhatsApp ou guarde no Google Drive.</div>`);
+    <div class="dica" style="text-align:center;font-size:12px">O backup é um arquivo. Mande para o WhatsApp ou guarde no Google Drive.</div>`);
 }
 
 function ligarBackup() {

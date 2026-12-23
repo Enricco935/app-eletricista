@@ -18,8 +18,8 @@
 .item-lista {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 4px;
+  gap: 11px;
+  padding: 13px 4px;
   width: 100%;
   text-align: left;
 }
@@ -30,12 +30,12 @@
 }
 
 .item-lista .titulo {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .item-lista .sub {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--mudo);
   margin-top: 2px;
 }
@@ -48,7 +48,7 @@
 
 .item-lista .valor {
   text-align: right;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -63,17 +63,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 7px;
 }
 
 .item-lista .nome-linha .titulo {
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .item-lista .editar {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,8 +85,8 @@
 
 .icone-gasto {
   flex-shrink: 0;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -112,12 +112,12 @@
 }
 
 .secao h2 {
-  font-size: 17px;
+  font-size: 15px;
   letter-spacing: -.2px;
 }
 
 .secao a {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--link);
 }
@@ -126,16 +126,16 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .chip {
-  height: 40px;
-  padding: 0 16px;
+  height: 36px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 18px;
   background: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   box-shadow: var(--sombra);
 }
@@ -151,13 +151,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
-  padding: 0 16px;
+  height: 46px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 18px;
   background: #fff;
   box-shadow: var(--sombra);
-  font-size: 15px;
+  font-size: 14px;
   color: var(--mudo);
   font-weight: 600;
 }
@@ -165,7 +165,7 @@
 .filtro-contratante span {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .filtro-contratante strong {
@@ -181,7 +181,7 @@
 .barra-mes {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .mes {
@@ -189,21 +189,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
-  padding: 6px;
-  border-radius: 28px;
+  height: 46px;
+  padding: 5px;
+  border-radius: 25px;
   background: #fff;
   box-shadow: var(--sombra);
 }
 
 .mes > span {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .mes button, .mes a {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -216,7 +216,7 @@
 .seg {
   display: flex;
   padding: 4px;
-  border-radius: 24px;
+  border-radius: 22px;
   background: #fff;
   box-shadow: var(--sombra);
 }
@@ -226,9 +226,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  border-radius: 20px;
-  font-size: 15px;
+  height: 36px;
+  border-radius: 18px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -241,7 +241,7 @@
 /* Fichas de totais (Carro / Ferramenta / Combustível) */
 .totais {
   display: flex;
-  gap: 8px;
+  gap: 7px;
 }
 
 .total-ficha {
@@ -249,28 +249,28 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 24px;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 22px;
   background: #fff;
   box-shadow: var(--sombra);
 }
 
 .total-ficha .icone-gasto {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
 }
 
 .total-ficha small {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--mudo);
 }
 
 .total-ficha b {
   display: block;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: -.3px;
   margin-top: 2px;
@@ -279,7 +279,7 @@
 /* Atalhos redondos da tela inicial */
 .atalhos {
   display: flex;
-  gap: 8px;
+  gap: 7px;
 }
 
 .atalhos a {
@@ -287,15 +287,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 12px;
   font-weight: 600;
   text-align: center;
 }
 
 .atalhos .bolinha {
-  width: 56px;
-  height: 56px;
+  width: 50px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -312,12 +312,12 @@
 .a-receber {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
 }
 
 .a-receber .bolinha {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -332,14 +332,14 @@
 
 .a-receber small {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--mudo);
 }
 
 .a-receber strong {
   display: block;
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 800;
   letter-spacing: -.6px;
   margin-top: 2px;
@@ -349,8 +349,8 @@
 .menu-linha {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 4px;
+  gap: 13px;
+  padding: 13px 4px;
 }
 
 .menu-linha .texto {
@@ -359,12 +359,12 @@
 
 .menu-linha b {
   display: block;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .menu-linha small {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--mudo);
   margin-top: 2px;
 }
@@ -374,14 +374,14 @@
 }
 
 .menu-linha .icone-gasto {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
 }
 
 /* Itens dos serviços agrupados por tipo */
 .grupo-itens h3 {
-  margin: 0 0 10px;
-  font-size: 13px;
+  margin: 0 0 9px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mudo);
 }
@@ -389,19 +389,19 @@
 .pilulas {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .pilula-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--fundo);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -419,18 +419,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
-  padding: 0 6px 0 16px;
-  border-radius: 18px;
+  height: 46px;
+  padding: 0 5px 0 14px;
+  border-radius: 16px;
   background: var(--fundo);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .item-instalado output {
-  min-width: 40px;
-  height: 40px;
-  border-radius: 20px;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 18px;
   background: #fff;
   display: flex;
   align-items: center;
@@ -441,7 +441,7 @@
 
 .dupla-botoes {
   display: flex;
-  gap: 12px;
+  gap: 11px;
 }
 
 .dupla-botoes > * {
@@ -454,7 +454,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   padding: 0;
   border: 0;
   background: none;

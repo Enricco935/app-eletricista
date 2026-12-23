@@ -17,7 +17,7 @@ export async function gasto(id) {
 
   tela.innerHTML = `
     ${topoComVoltar(edit ? 'Editar gasto' : 'Novo gasto', '#/gastos')}
-    <form id="f" style="display:flex;flex-direction:column;gap:16px" novalidate>
+    <form id="f" style="display:flex;flex-direction:column;gap:14px" novalidate>
       ${card('', `${seletorDeTipo(tipo)}
         ${campo({id: 'data', rotulo: 'Data', tipo: 'date', valor: edit ? edit.data : hoje()})}
         ${campoDinheiro('valor', 'Valor', edit ? centavosParaCampo(edit.valor) : '')}

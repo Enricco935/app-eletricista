@@ -18,7 +18,7 @@ const cartaoDados = (s, nomeEmpresa) => card('Dados do serviço', `
   ${campoLink({id: 'tipo', rotulo: 'Tipo de serviço', texto: TIPOS_SERVICO[s.tipo]})}`);
 
 const cartaoItens = () => card('Itens instalados', `
-  <div id="itens" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div id="itens" style="display:flex;flex-direction:column;gap:9px"></div>
   <button type="button" class="btn-tracejado" id="add-item">${icone('plus', 18, 2.4)}Adicionar outro item</button>`);
 
 const cartaoValor = s => card('', campoDinheiro('cobrado', 'Valor cobrado', centavosParaCampo(s.valorCobrado)));
@@ -146,7 +146,7 @@ export async function formulario(id) {
 
   tela.innerHTML = `
     ${topoComVoltar(edit ? 'Editar serviço' : 'Novo serviço', edit ? '#/servico/' + edit.id : '#/inicio')}
-    <form id="f" style="display:flex;flex-direction:column;gap:16px" novalidate>
+    <form id="f" style="display:flex;flex-direction:column;gap:14px" novalidate>
       ${cartaoDados(servico, empresas.get(escolha.contratanteId) || 'Cliente direto (sem empresa)')}${cartaoItens()}${cartaoValor(servico)}
       ${cartaoDeslocamento(servico)}${cartaoGastos(servico)}${chavePagamento(!!servico.pago)}${cartaoObservacao(servico.obs || '')}
       ${cartaoResultado()}
